@@ -76,10 +76,17 @@ export function checkAnswer(typed, backHtml) {
   if (!a) return 'empty';
   // Every line of the back side (<br>, <div>) and every comma part is its own variant: „Zeit<br>Ich habe keine Zeit.“
   const lines = String(backHtml ?? '').split(/<br\s*\/?>|<\/div>|<\/p>|\n/i).map(plain).filter(Boolean);
-  const variants = [plain(backHtml), ...lines, ...lines.flatMap((l) => l.split(/[,;/]| oder /))].map(norm).filter(Boolean);
+  // One meaning out of several counts as right: split at , ; / · | „oder“ „bzw.“ and numbering („1. wichtig 2. bedeutend“).
+  // Brackets go first, so a comma inside „(am Ziel, Ort)“ does not split.
+  const parts = (l) => l.replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').split(/[,;/·|]| oder | bzw\.? |(?:^|\s)\d+[.)]\s*/);
+  // Leading article or „jener“ does not matter: „Mann“ for „der Mann“, „Tag“ for „jener Tag“
+  const ART = /^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines|jener|jene|jenes)\s+(?=\S)/i;
+  const noArt = (t) => plain(t).replace(ART, '');
+  const variants = [plain(backHtml), ...lines, ...lines.flatMap(parts)].flatMap((v) => [v, noArt(v)]).map(norm).filter(Boolean);
+  const a2 = norm(noArt(typed));
   // „teuer“ for „teuer sein“, „sich freuen“ for „freuen“: the verb frame does not matter
   const bare = (v) => v.replace(/sein$|werden$|^sich/g, '');
-  if (variants.some((v) => v === a || bare(v) === bare(a))) return 'match';
+  if (variants.some((v) => v === a || v === a2 || bare(v) === bare(a) || bare(v) === bare(a2))) return 'match';
   const words = (t) => plain(t).toLowerCase().replace(/[.,!?;:"'„“”…]/g, '').split(/\s+/).filter(Boolean);
   const tw = words(typed);
   if (lines.some((l) => {
