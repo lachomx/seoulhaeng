@@ -1,0 +1,77 @@
+{
+  "note": "Stages of the travel map. `route` = all 12 stops (names for the map). `etappen` = stages with content; a stage runs Mon–Fri from its start date. Content files are written by Claude (Sunday task).",
+  "etappen": [
+    {
+      "nr": 1,
+      "file": "etappen/01.json",
+      "start": "2026-12-14"
+    },
+    {
+      "nr": 2,
+      "file": "etappen/02.json",
+      "start": "2026-12-21"
+    }
+  ],
+  "route": [
+    {
+      "nr": 1,
+      "name": "Ankunft in Incheon",
+      "ko": "인천공항 도착"
+    },
+    {
+      "nr": 2,
+      "name": "Taxi und U-Bahn",
+      "ko": "택시와 지하철"
+    },
+    {
+      "nr": 3,
+      "name": "Unterkunft",
+      "ko": "숙소"
+    },
+    {
+      "nr": 4,
+      "name": "Café und Bestellen",
+      "ko": "카페에서 주문하기"
+    },
+    {
+      "nr": 5,
+      "name": "Restaurant",
+      "ko": "식당"
+    },
+    {
+      "nr": 6,
+      "name": "Markt und Einkaufen",
+      "ko": "시장과 쇼핑"
+    },
+    {
+      "nr": 7,
+      "name": "Apotheke und Arzt",
+      "ko": "약국과 병원"
+    },
+    {
+      "nr": 8,
+      "name": "Kletterhalle",
+      "ko": "클라이밍장"
+    },
+    {
+      "nr": 9,
+      "name": "Studium und Labor",
+      "ko": "공부와 연구실"
+    },
+    {
+      "nr": 10,
+      "name": "Erstes Treffen mit den Eltern",
+      "ko": "부모님과 첫 만남"
+    },
+    {
+      "nr": 11,
+      "name": "Abendessen bei den Eltern",
+      "ko": "부모님 댁 저녁 식사"
+    },
+    {
+      "nr": 12,
+      "name": "Danke und Abschied",
+      "ko": "감사와 작별"
+    }
+  ]
+}

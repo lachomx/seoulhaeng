@@ -1,0 +1,367 @@
+{
+  "nr": 2,
+  "name": "Taxi und U-Bahn",
+  "ko": "택시와 지하철",
+  "cando": "Du findest in der U-Bahn die richtige Linie und den Umstieg, und du sagst dem Taxifahrer, wohin er fahren und wo er halten soll.",
+  "intro": "Du bist in Seoul. Diese Woche fährst du mit der U-Bahn zu Freunden und abends mit dem Taxi zurück.",
+  "dialog": {
+    "title": "Vom Bahnhof Seoul nach Yeonnam-dong",
+    "lines": [
+      {
+        "who": "아론",
+        "ko": "실례합니다. 홍대입구역에 가려면 몇 호선을 타야 해요?",
+        "de": "Entschuldigung. Welche Linie muss ich nehmen, um zur Station Hongik Univ. zu kommen?"
+      },
+      {
+        "who": "역무원",
+        "ko": "1호선을 타고 시청역에서 2호선으로 환승하세요.",
+        "de": "Nehmen Sie die Linie 1 und steigen Sie an der Station City Hall in die Linie 2 um."
+      },
+      {
+        "who": "아론",
+        "ko": "개찰구는 어느 쪽이에요?",
+        "de": "Auf welcher Seite sind die Fahrkartenschranken?"
+      },
+      {
+        "who": "역무원",
+        "ko": "저기 노선도 옆에 있어요. 승강장에서 시청 방면 열차를 타세요.",
+        "de": "Da drüben neben dem Liniennetzplan. Nehmen Sie am Bahnsteig den Zug Richtung City Hall."
+      },
+      {
+        "who": "아론",
+        "ko": "감사합니다. 지금 출퇴근 시간이라서 많이 붐비죠?",
+        "de": "Danke. Jetzt ist Berufsverkehr, da ist es bestimmt sehr voll, oder?"
+      },
+      {
+        "who": "역무원",
+        "ko": "네, 좀 붐벼요. 그래도 금방 도착할 거예요.",
+        "de": "Ja, es ist etwas voll. Aber Sie sind bald da."
+      },
+      {
+        "who": "아론",
+        "ko": "기사님, 안녕하세요. 트렁크 좀 열어 주시겠어요?",
+        "de": "Guten Abend. Könnten Sie bitte den Kofferraum öffnen?"
+      },
+      {
+        "who": "기사님",
+        "ko": "네, 어디로 모실까요?",
+        "de": "Ja, wohin darf ich Sie bringen?"
+      },
+      {
+        "who": "아론",
+        "ko": "연남동으로 가 주세요. 큰 교차로에서 직진하시면 돼요.",
+        "de": "Nach Yeonnam-dong bitte. An der großen Kreuzung einfach geradeaus."
+      },
+      {
+        "who": "기사님",
+        "ko": "지금 길이 좀 막혀서 이십 분쯤 걸릴 거예요.",
+        "de": "Gerade ist etwas Stau, es wird etwa zwanzig Minuten dauern."
+      },
+      {
+        "who": "아론",
+        "ko": "괜찮아요. 카드로 결제해도 돼요?",
+        "de": "Kein Problem. Kann ich mit Karte zahlen?"
+      },
+      {
+        "who": "기사님",
+        "ko": "그럼요. 기본요금은 사천팔백 원이에요.",
+        "de": "Natürlich. Der Grundpreis ist 4.800 Won."
+      },
+      {
+        "who": "아론",
+        "ko": "저기 편의점 건너편에서 세워 주세요. 영수증도 주세요.",
+        "de": "Halten Sie bitte dort gegenüber dem Convenience Store. Und eine Quittung bitte."
+      }
+    ],
+    "glossary": {
+      "역무원": "Bahnhofsangestellter",
+      "기사님": "Fahrer (höfliche Anrede)",
+      "실례합니다": "Entschuldigung",
+      "홍대입구역": "Station Hongik Univ.",
+      "가려면": "wenn ich … hin will (가다 + -려면)",
+      "몇": "wie viel, welche Nummer",
+      "호선": "Linie (U-Bahn, mit Zahl)",
+      "환승하세요": "umsteigen Sie (환승하다)",
+      "시청역": "Station City Hall",
+      "개찰구": "Fahrkartenschranke",
+      "어느": "welche",
+      "쪽": "Seite, Richtung",
+      "노선도": "Liniennetzplan",
+      "옆에": "neben",
+      "승강장": "Bahnsteig",
+      "방면": "Richtung (bei Zügen)",
+      "열차": "Zug",
+      "출퇴근": "Pendeln, Hin- und Rückweg zur Arbeit",
+      "시간이라서": "weil es die Zeit ist",
+      "붐비죠": "ist voll, oder? (붐비다)",
+      "붐벼요": "ist voll (붐비다)",
+      "금방": "gleich, bald",
+      "도착할": "ankommen (도착하다)",
+      "트렁크": "Kofferraum",
+      "열어": "öffnen (열다)",
+      "모실까요": "darf ich Sie bringen (모시다)",
+      "연남동": "Yeonnam-dong (Viertel)",
+      "교차로": "Kreuzung",
+      "직진하시면": "wenn Sie geradeaus fahren (직진하다)",
+      "막혀서": "weil es verstopft ist (막히다)",
+      "이십": "zwanzig",
+      "걸릴": "dauern (걸리다)",
+      "결제해도": "darf ich bezahlen (결제하다)",
+      "그럼요": "natürlich",
+      "기본요금": "Grundpreis",
+      "사천팔백": "4.800",
+      "편의점": "Convenience Store",
+      "건너편": "gegenüberliegende Seite",
+      "세워": "anhalten (세우다)",
+      "영수증": "Quittung"
+    }
+  },
+  "words": [
+    [
+      {
+        "ko": "기사님",
+        "de": "Fahrer (höfliche Anrede)",
+        "ex": "기사님, 공항까지 얼마나 걸려요?",
+        "exDe": "Wie lange dauert es bis zum Flughafen?",
+        "gap": "기사님"
+      },
+      {
+        "ko": "트렁크",
+        "de": "Kofferraum",
+        "ex": "가방이 커서 트렁크에 넣어야 해요.",
+        "exDe": "Die Tasche ist groß, sie muss in den Kofferraum.",
+        "gap": "트렁크"
+      },
+      {
+        "ko": "직진하다",
+        "de": "geradeaus fahren / gehen",
+        "ex": "이 길로 쭉 직진하면 역이 나와요.",
+        "exDe": "Wenn Sie diese Straße geradeaus gehen, kommt der Bahnhof.",
+        "gap": "직진하면"
+      },
+      {
+        "ko": "교차로",
+        "de": "Kreuzung",
+        "ex": "다음 교차로에서 오른쪽으로 가 주세요.",
+        "exDe": "Fahren Sie an der nächsten Kreuzung bitte rechts.",
+        "gap": "교차로"
+      },
+      {
+        "ko": "기본요금",
+        "de": "Grundpreis, Grundgebühr",
+        "ex": "밤에는 택시 기본요금이 더 비싸요.",
+        "exDe": "Nachts ist der Grundpreis fürs Taxi höher.",
+        "gap": "기본요금"
+      },
+      {
+        "ko": "영수증",
+        "de": "Quittung, Beleg",
+        "ex": "회사에 내야 해서 영수증이 필요해요.",
+        "exDe": "Ich muss es bei der Firma einreichen, deshalb brauche ich eine Quittung.",
+        "gap": "영수증"
+      }
+    ],
+    [
+      {
+        "ko": "호선",
+        "de": "Linie (U-Bahn, mit Zahl)",
+        "ex": "강남에 가려면 2호선을 타세요.",
+        "exDe": "Um nach Gangnam zu kommen, nehmen Sie die Linie 2.",
+        "gap": "호선"
+      },
+      {
+        "ko": "환승하다",
+        "de": "umsteigen",
+        "ex": "시청역에서 2호선으로 환승해야 해요.",
+        "exDe": "An der Station City Hall muss man in die Linie 2 umsteigen.",
+        "gap": "환승해야"
+      },
+      {
+        "ko": "개찰구",
+        "de": "Fahrkartenschranke",
+        "ex": "개찰구에서 교통카드를 찍으세요.",
+        "exDe": "Halten Sie die Verkehrskarte an der Schranke an den Leser.",
+        "gap": "개찰구"
+      },
+      {
+        "ko": "승강장",
+        "de": "Bahnsteig",
+        "ex": "승강장이 너무 붐벼서 다음 열차를 기다렸어요.",
+        "exDe": "Der Bahnsteig war so voll, dass ich auf den nächsten Zug gewartet habe.",
+        "gap": "승강장"
+      },
+      {
+        "ko": "방면",
+        "de": "Richtung (bei Zügen, Bussen)",
+        "ex": "잠실 방면 열차는 반대편에서 타세요.",
+        "exDe": "Den Zug Richtung Jamsil nehmen Sie auf der anderen Seite.",
+        "gap": "방면"
+      },
+      {
+        "ko": "노선도",
+        "de": "Liniennetzplan",
+        "ex": "노선도를 보니까 세 정거장만 가면 돼요.",
+        "exDe": "Laut Liniennetzplan sind es nur drei Stationen.",
+        "gap": "노선도"
+      }
+    ],
+    [
+      {
+        "ko": "출퇴근 시간",
+        "de": "Berufsverkehr, Rushhour",
+        "ex": "출퇴근 시간에는 지하철이 정말 복잡해요.",
+        "exDe": "Im Berufsverkehr ist die U-Bahn wirklich voll.",
+        "gap": "출퇴근 시간"
+      },
+      {
+        "ko": "붐비다",
+        "de": "voll sein, überfüllt sein",
+        "ex": "주말이라서 홍대가 사람들로 붐볐어요.",
+        "exDe": "Weil Wochenende war, war Hongdae voller Menschen.",
+        "gap": "붐볐어요"
+      },
+      {
+        "ko": "빈자리",
+        "de": "freier Platz",
+        "ex": "빈자리가 없어서 계속 서 있었어요.",
+        "exDe": "Es gab keinen freien Platz, also stand ich die ganze Zeit.",
+        "gap": "빈자리"
+      },
+      {
+        "ko": "노약자석",
+        "de": "Platz für Ältere und Schwangere",
+        "ex": "젊은 사람은 노약자석에 앉지 않아요.",
+        "exDe": "Junge Leute setzen sich nicht auf die Plätze für Ältere.",
+        "gap": "노약자석"
+      },
+      {
+        "ko": "첫차",
+        "de": "erster Zug, erster Bus (morgens)",
+        "ex": "비행기가 일찍 출발해서 첫차를 타야 해요.",
+        "exDe": "Der Flug geht früh, deshalb muss ich den ersten Zug nehmen.",
+        "gap": "첫차"
+      },
+      {
+        "ko": "건너편",
+        "de": "gegenüberliegende Seite",
+        "ex": "카페는 역 건너편에 있어요.",
+        "exDe": "Das Café ist gegenüber vom Bahnhof.",
+        "gap": "건너편"
+      }
+    ]
+  ],
+  "cloze": {
+    "title": "In der U-Bahn und im Taxi",
+    "gaps": [
+      [
+        0,
+        "호선"
+      ],
+      [
+        1,
+        "환승하세요"
+      ],
+      [
+        2,
+        "개찰구"
+      ],
+      [
+        3,
+        "방면"
+      ],
+      [
+        4,
+        "출퇴근"
+      ],
+      [
+        6,
+        "트렁크"
+      ],
+      [
+        8,
+        "교차로"
+      ],
+      [
+        12,
+        "건너편"
+      ]
+    ]
+  },
+  "choice": [
+    {
+      "ko": "잠실에 가려면 2___을 타세요.",
+      "options": [
+        "호선",
+        "방면"
+      ],
+      "answer": "호선",
+      "de": "Um nach Jamsil zu kommen, nehmen Sie die Linie 2."
+    },
+    {
+      "ko": "시청 ___ 열차는 이쪽에서 타요.",
+      "options": [
+        "방면",
+        "호선"
+      ],
+      "answer": "방면",
+      "de": "Den Zug Richtung City Hall nimmt man auf dieser Seite."
+    },
+    {
+      "ko": "아침 다섯 시 반에 ___를 탔어요.",
+      "options": [
+        "첫차",
+        "막차"
+      ],
+      "answer": "첫차",
+      "de": "Ich habe um halb sechs morgens den ersten Zug genommen."
+    },
+    {
+      "ko": "지하철에 사람이 많아서 정말 ___.",
+      "options": [
+        "붐벼요",
+        "막혀요"
+      ],
+      "answer": "붐벼요",
+      "de": "In der U-Bahn sind so viele Leute, es ist wirklich voll."
+    }
+  ],
+  "shadowing": [
+    1,
+    8,
+    12
+  ],
+  "talk": {
+    "de": "Erklär einem Freund, wie er vom Bahnhof Seoul zu dir nach Yeonnam-dong kommt: welche Linie, wo er umsteigt, welcher Ausgang, und was er dem Taxifahrer sagt, falls er lieber Taxi fährt.",
+    "ko": "호선 · 환승 · 출구 · 택시 기사님께 말하기"
+  },
+  "role": {
+    "ji": "erst Angestellte am U-Bahnhof Seoul, danach Taxifahrerin am Abend",
+    "situation": "Aron will vom Bahnhof Seoul nach Hongdae. Er fragt nach Linie, Umstieg und Richtung. Abends nimmt er ein Taxi nach Yeonnam-dong, sagt, wohin und wo der Wagen halten soll, und fragt nach Kartenzahlung.",
+    "check": [
+      "fragt nach der richtigen Linie oder Richtung",
+      "versteht, wo er umsteigen muss",
+      "sagt dem Taxi das Ziel",
+      "sagt, wo es halten soll",
+      "fragt nach Zahlung oder Quittung"
+    ]
+  },
+  "postcard": {
+    "place": "연남동",
+    "ko": "아론 씨, 서울 지하철 어땠어요? 처음에는 좀 복잡하지만 금방 익숙해질 거예요. 저는 연남동 경의선 숲길을 제일 좋아해요. 다음에 같이 산책해요! – 지영",
+    "de": "Aron, wie war die U-Bahn in Seoul? Am Anfang ist sie etwas kompliziert, aber du gewöhnst dich schnell daran. Ich mag den Gyeongui-Line-Waldweg in Yeonnam-dong am liebsten. Lass uns nächstes Mal zusammen spazieren gehen!",
+    "words": [
+      {
+        "ko": "익숙해지다",
+        "de": "sich gewöhnen"
+      },
+      {
+        "ko": "숲길",
+        "de": "Waldweg"
+      },
+      {
+        "ko": "산책하다",
+        "de": "spazieren gehen"
+      }
+    ]
+  }
+}

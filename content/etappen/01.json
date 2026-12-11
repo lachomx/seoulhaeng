@@ -1,0 +1,342 @@
+{
+  "nr": 1,
+  "name": "Ankunft in Incheon",
+  "ko": "인천공항 도착",
+  "cando": "Du kommst durch die Einreisekontrolle, findest dein Gepäck und fährst mit der Bahn in die Stadt.",
+  "intro": "Willkommen in Korea! Diese Woche üben wir alles vom Flugzeug bis zur Bahn nach Seoul.",
+  "dialog": {
+    "title": "Bei der Einreise",
+    "lines": [
+      {
+        "who": "심사관",
+        "ko": "안녕하세요. 여권 보여 주세요.",
+        "de": "Guten Tag. Zeigen Sie mir bitte Ihren Pass."
+      },
+      {
+        "who": "아론",
+        "ko": "네, 여기 있습니다.",
+        "de": "Ja, hier ist er."
+      },
+      {
+        "who": "심사관",
+        "ko": "한국에 온 목적이 뭐예요?",
+        "de": "Was ist der Zweck Ihres Aufenthalts in Korea?"
+      },
+      {
+        "who": "아론",
+        "ko": "여자친구 가족을 만나러 왔어요. 여행도 할 거예요.",
+        "de": "Ich bin gekommen, um die Familie meiner Freundin zu treffen. Ich werde auch reisen."
+      },
+      {
+        "who": "심사관",
+        "ko": "한국에 얼마나 체류하실 거예요?",
+        "de": "Wie lange werden Sie sich in Korea aufhalten?"
+      },
+      {
+        "who": "아론",
+        "ko": "한 달 동안 있을 거예요.",
+        "de": "Ich bleibe einen Monat."
+      },
+      {
+        "who": "심사관",
+        "ko": "숙소는 어디예요?",
+        "de": "Wo ist Ihre Unterkunft?"
+      },
+      {
+        "who": "아론",
+        "ko": "서울에 있는 여자친구 부모님 댁에서 지낼 거예요.",
+        "de": "Ich wohne bei den Eltern meiner Freundin in Seoul."
+      },
+      {
+        "who": "심사관",
+        "ko": "네, 됐습니다. 즐거운 여행 되세요.",
+        "de": "Gut, das war's. Eine schöne Reise."
+      },
+      {
+        "who": "아론",
+        "ko": "감사합니다. 실례지만 수하물 찾는 곳이 어디예요?",
+        "de": "Danke. Entschuldigung, wo ist die Gepäckausgabe?"
+      },
+      {
+        "who": "심사관",
+        "ko": "저쪽으로 쭉 가시면 돼요.",
+        "de": "Gehen Sie einfach dort geradeaus."
+      },
+      {
+        "who": "직원",
+        "ko": "공항철도는 지하 1층에 있어요. 교통카드는 편의점에서 사서 충전하시면 돼요.",
+        "de": "Die Flughafenbahn ist im ersten Untergeschoss. Die Verkehrskarte kaufen Sie im Convenience Store und laden sie dort auf."
+      }
+    ],
+    "glossary": {
+      "심사관": "Grenzbeamter",
+      "여권": "Reisepass",
+      "보여": "zeigen (보이다)",
+      "목적": "Zweck",
+      "체류하실": "sich aufhalten (höflich)",
+      "숙소": "Unterkunft",
+      "댁": "Zuhause (höflich für 집)",
+      "지낼": "wohnen, verbringen (지내다)",
+      "실례지만": "Entschuldigung, aber …",
+      "수하물": "Gepäck",
+      "찾는": "abholen, suchen (찾다)",
+      "쭉": "immer geradeaus",
+      "공항철도": "Flughafenbahn (AREX)",
+      "지하": "Untergeschoss",
+      "교통카드": "Verkehrskarte (T-money)",
+      "편의점": "Convenience Store",
+      "충전하시면": "wenn Sie aufladen (충전하다)",
+      "즐거운": "schön, fröhlich",
+      "얼마나": "wie lange, wie viel",
+      "동안": "während, lang"
+    }
+  },
+  "words": [
+    [
+      {
+        "ko": "입국 심사",
+        "de": "Einreisekontrolle",
+        "ex": "입국 심사 줄이 너무 길어요.",
+        "exDe": "Die Schlange bei der Einreisekontrolle ist sehr lang.",
+        "gap": "입국 심사"
+      },
+      {
+        "ko": "여권",
+        "de": "Reisepass",
+        "ex": "여권을 잃어버리면 대사관에 가야 해요.",
+        "exDe": "Wenn man den Pass verliert, muss man zur Botschaft.",
+        "gap": "여권"
+      },
+      {
+        "ko": "체류하다",
+        "de": "sich aufhalten (offiziell)",
+        "ex": "한국에 한 달 동안 체류할 거예요.",
+        "exDe": "Ich werde mich einen Monat in Korea aufhalten.",
+        "gap": "체류할"
+      },
+      {
+        "ko": "수하물",
+        "de": "Gepäck (am Flughafen)",
+        "ex": "수하물 찾는 곳이 어디예요?",
+        "exDe": "Wo ist die Gepäckausgabe?",
+        "gap": "수하물"
+      },
+      {
+        "ko": "세관",
+        "de": "Zoll",
+        "ex": "세관에 신고할 물건이 없어요.",
+        "exDe": "Ich habe nichts beim Zoll anzumelden.",
+        "gap": "세관"
+      },
+      {
+        "ko": "탑승구",
+        "de": "Flugsteig, Gate",
+        "ex": "탑승구가 갑자기 바뀌었어요.",
+        "exDe": "Das Gate hat sich plötzlich geändert.",
+        "gap": "탑승구"
+      }
+    ],
+    [
+      {
+        "ko": "환전하다",
+        "de": "Geld wechseln",
+        "ex": "공항에서는 돈을 조금만 환전할게요.",
+        "exDe": "Am Flughafen wechsle ich nur ein bisschen Geld.",
+        "gap": "환전할게요"
+      },
+      {
+        "ko": "유심",
+        "de": "SIM-Karte",
+        "ex": "공항에서 유심을 사면 바로 인터넷을 쓸 수 있어요.",
+        "exDe": "Wenn man am Flughafen eine SIM-Karte kauft, hat man sofort Internet.",
+        "gap": "유심"
+      },
+      {
+        "ko": "교통카드",
+        "de": "Verkehrskarte (T-money)",
+        "ex": "교통카드가 있으면 버스랑 지하철을 다 탈 수 있어요.",
+        "exDe": "Mit der Verkehrskarte kann man Bus und U-Bahn fahren.",
+        "gap": "교통카드"
+      },
+      {
+        "ko": "충전하다",
+        "de": "aufladen",
+        "ex": "교통카드에 만 원 충전해 주세요.",
+        "exDe": "Laden Sie bitte 10.000 Won auf die Verkehrskarte.",
+        "gap": "충전해"
+      },
+      {
+        "ko": "공항철도",
+        "de": "Flughafenbahn (AREX)",
+        "ex": "공항철도를 타면 서울역까지 한 시간쯤 걸려요.",
+        "exDe": "Mit der Flughafenbahn dauert es etwa eine Stunde bis Seoul Station.",
+        "gap": "공항철도"
+      },
+      {
+        "ko": "갈아타다",
+        "de": "umsteigen",
+        "ex": "서울역에서 4호선으로 갈아타야 해요.",
+        "exDe": "An der Seoul Station muss ich in Linie 4 umsteigen.",
+        "gap": "갈아타야"
+      }
+    ],
+    [
+      {
+        "ko": "숙소",
+        "de": "Unterkunft",
+        "ex": "숙소가 역에서 가까워서 편해요.",
+        "exDe": "Die Unterkunft ist nah am Bahnhof, das ist praktisch.",
+        "gap": "숙소"
+      },
+      {
+        "ko": "왕복",
+        "de": "hin und zurück",
+        "ex": "부산까지 왕복으로 기차표를 샀어요.",
+        "exDe": "Ich habe eine Zugfahrkarte nach Busan hin und zurück gekauft.",
+        "gap": "왕복"
+      },
+      {
+        "ko": "편도",
+        "de": "einfache Fahrt",
+        "ex": "편도로 한 장 주세요.",
+        "exDe": "Eine einfache Fahrt, bitte.",
+        "gap": "편도"
+      },
+      {
+        "ko": "연착되다",
+        "de": "Verspätung haben (Flug, Zug)",
+        "ex": "비행기가 두 시간이나 연착됐어요.",
+        "exDe": "Der Flug hatte ganze zwei Stunden Verspätung.",
+        "gap": "연착됐어요"
+      },
+      {
+        "ko": "출구",
+        "de": "Ausgang",
+        "ex": "3번 출구로 나오세요.",
+        "exDe": "Kommen Sie bitte aus Ausgang 3 heraus.",
+        "gap": "출구"
+      },
+      {
+        "ko": "안내 데스크",
+        "de": "Informationsschalter",
+        "ex": "모르면 안내 데스크에 물어보세요.",
+        "exDe": "Wenn Sie es nicht wissen, fragen Sie am Informationsschalter.",
+        "gap": "안내 데스크"
+      }
+    ]
+  ],
+  "cloze": {
+    "title": "Bei der Einreise",
+    "gaps": [
+      [
+        0,
+        "여권"
+      ],
+      [
+        2,
+        "목적"
+      ],
+      [
+        4,
+        "체류하실"
+      ],
+      [
+        6,
+        "숙소"
+      ],
+      [
+        9,
+        "수하물"
+      ],
+      [
+        11,
+        "공항철도"
+      ],
+      [
+        11,
+        "교통카드"
+      ],
+      [
+        11,
+        "충전하시면"
+      ]
+    ]
+  },
+  "choice": [
+    {
+      "ko": "비행기가 늦게 와서 두 시간이나 ___.",
+      "options": [
+        "연착됐어요",
+        "출발했어요"
+      ],
+      "answer": "연착됐어요",
+      "de": "Weil das Flugzeug spät kam, hatte es ganze zwei Stunden Verspätung."
+    },
+    {
+      "ko": "돌아오는 표도 필요해요. ___로 주세요.",
+      "options": [
+        "왕복",
+        "편도"
+      ],
+      "answer": "왕복",
+      "de": "Ich brauche auch die Rückfahrt. Bitte hin und zurück."
+    },
+    {
+      "ko": "한국 돈이 없어서 공항에서 ___.",
+      "options": [
+        "환전했어요",
+        "충전했어요"
+      ],
+      "answer": "환전했어요",
+      "de": "Ich hatte kein koreanisches Geld, also habe ich am Flughafen gewechselt."
+    },
+    {
+      "ko": "교통카드에 돈이 없어서 편의점에서 ___.",
+      "options": [
+        "충전했어요",
+        "환전했어요"
+      ],
+      "answer": "충전했어요",
+      "de": "Auf der Verkehrskarte war kein Geld mehr, also habe ich sie im Convenience Store aufgeladen."
+    }
+  ],
+  "shadowing": [
+    3,
+    5,
+    7
+  ],
+  "talk": {
+    "de": "Du stehst bei der Einreise. Erzähl dem Beamten, wer du bist, warum du nach Korea kommst, wie lange du bleibst und wo du wohnst.",
+    "ko": "자기소개 · 방문 목적 · 체류 기간 · 숙소"
+  },
+  "role": {
+    "ji": "Grenzbeamtin bei der Einreise am Flughafen Incheon; danach Mitarbeiterin am Infoschalter",
+    "situation": "Aron kommt in Incheon an. Erst die Einreisekontrolle (Pass, Zweck, Dauer, Unterkunft), dann fragt er am Infoschalter nach dem Gepäck, der Verkehrskarte und der Bahn nach Seoul.",
+    "check": [
+      "nennt den Zweck der Reise",
+      "sagt, wie lange er bleibt",
+      "sagt, wo er wohnt",
+      "fragt nach Gepäck oder Weg zur Bahn",
+      "versteht die Antwort und reagiert passend"
+    ]
+  },
+  "postcard": {
+    "place": "인천공항",
+    "ko": "아론 씨, 인천에 잘 도착했어요? 입국 심사도 문제없었죠? 공항철도는 빠르고 편해요. 서울역에서 만나요! 배고프면 공항에서 김밥을 꼭 먹어 보세요. – 지영",
+    "de": "Aron, bist du gut in Incheon angekommen? Die Einreise war auch kein Problem, oder? Der Flughafenzug ist schnell und bequem. Wir treffen uns am Bahnhof Seoul! Wenn du Hunger hast, probier am Flughafen unbedingt Kimbap.",
+    "words": [
+      {
+        "ko": "문제없다",
+        "de": "kein Problem sein"
+      },
+      {
+        "ko": "편하다",
+        "de": "bequem sein"
+      },
+      {
+        "ko": "꼭",
+        "de": "unbedingt"
+      }
+    ]
+  }
+}
