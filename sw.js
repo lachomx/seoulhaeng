@@ -1,6 +1,6 @@
 // Offline support: network first (asks the server for a new version), cache as fallback.
 // Raise CACHE on every release (browsers cache ES modules hard). Content audio is cached on first play.
-const CACHE = 'seoulhaeng-v2';
+const CACHE = 'seoulhaeng-v3';
 const SHELL = ["./", "index.html", "app.css", "manifest.webmanifest", "icon-192.png", "content/index.json", "js/audio.js", "js/cards.js", "js/content.js", "js/home.js", "js/main.js", "js/prompt.js", "js/recall.js", "js/recorder.js", "js/reise.js", "js/scheduler.js", "js/sprechen.js", "js/store.js", "js/sync.js", "js/ui.js", "js/werkstatt.js", "js/testdata.js"];
 
 self.addEventListener('install', (e) => {

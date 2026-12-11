@@ -146,7 +146,7 @@ function apply(row) {
     delete coll[row.id];
     return true;
   }
-  if (local && (local.updatedAt ?? 0) > remoteTime) return false;
+  if (local && (local.updatedAt ?? 0) >= remoteTime) return false; // equal = own upload coming back, keep the local object
   coll[row.id] = row.data;
   return true;
 }
