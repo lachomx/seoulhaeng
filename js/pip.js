@@ -215,12 +215,12 @@ export async function createPip(el, opts = {}) {
   let alive = true;
 
   // actions also finish by timer, so a hidden tab (no animation frames) never leaves a hop hanging
-  const start = (type, dur) =>
+  const start = (type, dur, extra = {}) =>
     new Promise((resolve) => {
       action?.resolve();
       let done = false;
       const fin = () => { if (!done) { done = true; resolve(); } };
-      const a = { type, t0: performance.now(), dur, resolve: fin };
+      const a = { type, t0: performance.now(), dur, resolve: fin, ...extra };
       action = a;
       setTimeout(() => { if (action === a) action = null; fin(); }, dur + 80);
     });
@@ -242,7 +242,7 @@ export async function createPip(el, opts = {}) {
       if (action.type === 'hop') {
         // crouch → jump → land
         if (p < 0.2) { const q = ease(p / 0.2); sy = 1 - 0.2 * q; sxz = 1 + 0.12 * q; }
-        else if (p < 0.82) { const q = (p - 0.2) / 0.62; y = Math.sin(Math.PI * q) * 1.15; sy = 1 + 0.12 * Math.sin(Math.PI * q); sxz = 1 - 0.06 * Math.sin(Math.PI * q); arms = 0.5 * Math.sin(Math.PI * q); }
+        else if (p < 0.82) { const q = (p - 0.2) / 0.62; y = Math.sin(Math.PI * q) * (action.h ?? 1.15); sy = 1 + 0.12 * Math.sin(Math.PI * q); sxz = 1 - 0.06 * Math.sin(Math.PI * q); arms = 0.5 * Math.sin(Math.PI * q); }
         else { const q = (p - 0.82) / 0.18; sy = 1 - 0.16 * Math.sin(Math.PI * q); sxz = 1 + 0.1 * Math.sin(Math.PI * q); }
       } else if (action.type === 'cheer') {
         // two jumps, the second one with a full turn, paws up
@@ -278,7 +278,7 @@ export async function createPip(el, opts = {}) {
     }
     look.y += (lookTarget.y - look.y) * 0.06;
     look.x += (lookTarget.x - look.x) * 0.06;
-    yaw += (facing - yaw) * 0.12;
+    yaw += (facing - yaw) * 0.08; // turn softly
 
     pip.root.position.y = y;
     pip.root.rotation.y = yaw + spin;
@@ -300,7 +300,7 @@ export async function createPip(el, opts = {}) {
   raf = requestAnimationFrame(frame);
 
   const api = {
-    hop: (ms = 560) => start('hop', ms),
+    hop: (ms = 560, h = 1.15) => start('hop', ms, { h }),
     cheer: () => start('cheer', 1300),
     wiggle: () => start('wiggle', 650),
     drop: () => start('drop', 850),

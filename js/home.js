@@ -225,7 +225,9 @@ function drawPath(root, stage, nodes, groups, info) {
   const saved = readPip();
   const fromIdx = saved && saved.stage === stage.nr && saved.idx <= pipIdx ? saved.idx : pipIdx;
   placePip(pos[fromIdx]);
-  revealPrints(box, freshFrom(fromIdx), fromIdx < pipIdx ? (pipIdx - fromIdx) * 560 : 0);
+  // prints Pip has not walked yet stay hidden until he lands on them
+  const hidden = [...box.querySelectorAll('.print')].filter((el) => Number(el.dataset.l) > freshFrom(fromIdx));
+  hidden.forEach((el) => el.classList.add('hidden-print'));
   const focusIdx = nextIdx >= 0 ? nextIdx : pipIdx;
   const scrollTo = (i, smooth) => window.scrollTo({ top: Math.max(0, box.getBoundingClientRect().top + scrollY + pos[i].y - innerHeight * 0.5), behavior: smooth ? 'smooth' : 'auto' });
   // start with Pip and today's next field both in view where possible
@@ -236,15 +238,13 @@ function drawPath(root, stage, nodes, groups, info) {
     if (!saved) await p.drop();
     if (fromIdx < pipIdx) {
       await wait(350);
+      const sand = box.querySelector('#sand');
       for (let i = fromIdx + 1; i <= pipIdx; i++) {
         if (!pipEl?.isConnected) return;
-        p.face(Math.sign(pos[i].x - pos[i - 1].x));
-        const r = box.getBoundingClientRect().top + pos[i].y;
-        if (r < 140 || r > innerHeight - 160) scrollTo(i, true); // follow Pip
-        movePip(pos[i], 560);
-        await p.hop(560);
+        await walk(p, sand, freshFrom(i - 1), freshFrom(i), pos[i - 1], pos[i], hidden, box);
+        p.face(0);
+        await wait(420); // short stop on every field
       }
-      p.face(0);
       burst(box, pos[pipIdx]);
       const n = nodes[pipIdx];
       const hops = pipIdx - fromIdx;
@@ -311,24 +311,55 @@ function stampPrints(box, pos, nodes, pipIdx) {
   return (idx) => lenAt[idx] ?? 0;
 }
 
-/** Prints after length `from` are new since the last visit: they appear one bound after another while Pip hops. */
-function revealPrints(box, from, ms) {
-  if (!ms) return;
-  const fresh = [...box.querySelectorAll('.print')].filter((p) => Number(p.dataset.l) > from);
-  fresh.forEach((p, i) => {
-    p.classList.add('fresh');
-    p.style.animationDelay = `${350 + (ms * (i + 1)) / (fresh.length + 1)}ms`;
-  });
-}
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+
+/**
+ * Pip walks from field a to field b along the sand path in small hops (about one print stride each),
+ * with a breath between hops. He moves only while airborne, turns towards where he is going, and the prints
+ * of each hop appear when he lands. Feet start on the top edge of field a and end on the top edge of field b.
+ */
+async function walk(p, sand, l0, l1, a, b, hidden, box) {
+  const dist = Math.max(1, l1 - l0);
+  const steps = Math.max(2, Math.round(dist / STRIDE));
+  const HOP = 640;
+  for (let k = 0; k < steps; k++) {
+    if (!pipEl?.isConnected) return;
+    const from = l0 + (dist * k) / steps, to = l0 + (dist * (k + 1)) / steps;
+    const lift0 = k === 0 ? a.size / 2 : 0, lift1 = k === steps - 1 ? b.size / 2 : 0;
+    const pa = sand.getPointAtLength(from), pb = sand.getPointAtLength(to);
+    const dx = pb.x - pa.x;
+    if (Math.abs(dx) > 4) p.face(Math.sign(dx) * Math.min(1, Math.abs(dx) / 30));
+    const r = box.getBoundingClientRect().top + pb.y;
+    if (r < 150 || r > innerHeight - 170) window.scrollBy({ top: r - innerHeight * 0.5, behavior: 'smooth' }); // follow Pip
+    const t0 = performance.now();
+    const hop = p.hop(HOP, 0.7);
+    await new Promise((res) => {
+      const tick = (now) => {
+        const q = Math.min(1, (now - t0) / HOP);
+        const m = easeInOut(Math.min(1, Math.max(0, (q - 0.2) / 0.62))); // travel during the airborne part
+        const pt = sand.getPointAtLength(from + (to - from) * m);
+        const lift = lift0 + (lift1 - lift0) * m;
+        pipEl.style.transition = 'none';
+        pipEl.style.transform = `translate(${pt.x - PIP_W / 2}px, ${pt.y - lift - PIP_H + 28}px)`;
+        if (q < 1 && pipEl?.isConnected) requestAnimationFrame(tick);
+        else res();
+      };
+      requestAnimationFrame(tick);
+      setTimeout(res, HOP + 120); // hidden tab: no frames
+    });
+    await hop;
+    pipEl.style.transform = `translate(${pb.x - PIP_W / 2}px, ${pb.y - lift1 - PIP_H + 28}px)`; // land exactly, even without frames
+    hidden.filter((el) => Number(el.dataset.l) <= to + 4).forEach((el) => {
+      if (el.classList.contains('hidden-print')) { el.classList.remove('hidden-print'); el.classList.add('fresh'); }
+    });
+    await wait(150 + Math.random() * 120); // little breath, a bit irregular like a real hamster
+  }
+}
 const PIP_W = 100, PIP_H = 125;
 function placePip(p) {
   pipEl.style.transition = 'none';
-  pipEl.style.transform = pipXY(p);
-}
-function movePip(p, ms) {
-  pipEl.style.transition = `transform ${ms}ms cubic-bezier(.45,.05,.4,1)`;
   pipEl.style.transform = pipXY(p);
 }
 // Pip's feet stand on the top edge of the field

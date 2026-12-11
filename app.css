@@ -246,6 +246,7 @@ body.has-tabs #app { min-height: calc(100vh - 84px - env(safe-area-inset-bottom)
 .sand { fill: none; stroke: #efe0bf; stroke-width: 33; stroke-linecap: round; stroke-linejoin: round; }
 .sand-grain { fill: none; stroke: url(#grain); stroke-width: 31; stroke-linecap: round; stroke-linejoin: round; opacity: 0.45; }
 .print { fill: #9c7a45; opacity: 0.62; }
+.print.hidden-print { opacity: 0; }
 .print.fresh { opacity: 0; animation: print-in 0.35s ease-out forwards; }
 @keyframes print-in { from { opacity: 0; transform-box: fill-box; } 40% { opacity: 0.9; } to { opacity: 0.62; } }
 .day-label {
