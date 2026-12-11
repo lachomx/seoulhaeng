@@ -13,13 +13,31 @@ const root = document.getElementById('app');
 
 function route() {
   const r = location.hash.replace(/^#/, '') || '/';
+  document.querySelector('.tabbar')?.remove();
+  document.body.classList.remove('has-tabs');
+  if (r !== '/') window.scrollTo(0, 0); // the path page scrolls itself to Pip
   if (r === '/abrufen') return renderRecall(root);
   if (r === '/werkstatt') return renderWerkstatt(root);
   if (r === '/sprechen') return renderSprechen(root);
-  if (r === '/reise' || r.startsWith('/reise/')) return renderReise(root, r.slice(7));
-  if (r === '/anker') return renderAnker(root);
-  if (r === '/konto') return renderAccount();
-  return renderHome(root);
+  if (r === '/reise' || r.startsWith('/reise/')) renderReise(root, r.slice(7));
+  else if (r === '/anker') renderAnker(root);
+  else if (r === '/konto') renderAccount();
+  else renderHome(root);
+  tabbar(r);
+}
+
+const TABS = [
+  ['/', 'Heute', '<svg viewBox="0 0 24 24"><path d="M6 19c0-4 3-4 3-8s-3-4-3-6"/><circle cx="6" cy="19.5" r="1.5"/><circle cx="18" cy="5" r="2.5"/><path d="M9 11c3 0 9 0 9-6"/></svg>'],
+  ['/reise', 'Reise', '<svg viewBox="0 0 24 24"><path d="M9 4.5l-5 2v13l5-2 6 2 5-2v-13l-5 2z"/><path d="M9 4.5v13M15 6.5v13"/></svg>'],
+  ['/konto', 'Konto', '<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-3.5 3.8-5 7-5s6 1.5 7 5"/></svg>'],
+];
+function tabbar(r) {
+  const cur = r.startsWith('/reise') ? '/reise' : r === '/konto' ? '/konto' : '/';
+  const nav = document.createElement('nav');
+  nav.className = 'tabbar';
+  nav.innerHTML = TABS.map(([h, t, ic]) => `<a class="tab ${h === cur ? 'on' : ''}" href="#${h}" aria-label="${t}">${ic}<span>${t}</span></a>`).join('');
+  document.body.append(nav);
+  document.body.classList.add('has-tabs');
 }
 
 function renderAccount() {

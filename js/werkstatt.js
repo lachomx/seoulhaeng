@@ -1,6 +1,7 @@
 // Block 2 „공방 · Werkstatt“: new words with first-day retrieval (P3: R69), cloze with typed answers (P1, P5),
 // own sentences (P4: R12, R14), word choice, listening dialogue (P8), shadowing (R25 C) and self-talk 3/2/1 (P6: R41, R42).
 // Amounts and order are a proposal (Vorschlag, nicht belegt), see the plan, sections 3 and 4.
+import { mountCheer } from './pip.js';
 import { S, save, recordReview, block } from './store.js';
 import { schedule, MIN } from './scheduler.js';
 import { checkAnswer, wordCard } from './cards.js';
@@ -97,12 +98,13 @@ function summary(root) {
   root.innerHTML = `
     <header class="bar"><a class="back" href="#/" aria-label="Zurück">‹</a><div class="bar-title"><span class="ko">공방</span> Werkstatt</div><div class="bar-meta"></div></header>
     <main class="ws center">
-      <div class="stamp">✓</div>
+      <div class="pip-slot"></div>
       <p class="big">Werkstatt erledigt</p>
       <ul class="plain">${lines}</ul>
       <p class="small">${Math.max(1, elapsedMin()) === 1 ? '1 Minute' : Math.max(1, elapsedMin()) + ' Minuten'}.${ses.results.some((r) => r.name === 'words') ? ' Die neuen Wörter liegen jetzt auch in „Lernen“ und kommen morgen in Block 1 wieder.' : ''}</p>
       <a class="btn primary" href="#/">Zurück zu Heute</a>
     </main>`;
+  mountCheer(root);
 }
 
 // ---------- Helpers ----------
