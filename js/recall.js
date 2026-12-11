@@ -6,8 +6,6 @@ import { dueCards, newToday, isLearning, checkAnswer, HANGUL, plain } from './ca
 import { markChanged } from './sync.js';
 import { audioUrl, play, stop } from './audio.js';
 import { esc } from './ui.js';
-import { todayKey } from './content.js';
-import { mountCheer } from './pip.js';
 
 let ses = null;
 let waitTimer = null;
@@ -158,7 +156,7 @@ function rate(r, root) {
   Object.assign(c, plan, { updatedAt: now });
   recordReview(c, wasNew, plan.state === 'review', r);
   const day = dayKey();
-  const b = block(todayKey(), 'recall'); // same day key as Werkstatt/Sprechen (matters only with ?datum=)
+  const b = block(day, 'recall');
   b.reviews += 1;
   markChanged(c.id, day);
   ses.ratings[r] += 1;
@@ -186,7 +184,8 @@ function renderWait(root, w) {
 }
 
 function renderSummary(root) {
-  const b = block(todayKey(), 'recall');
+  const day = dayKey();
+  const b = block(day, 'recall');
   const mins = Math.max(1, Math.round(elapsed() / MIN));
   if (!ses.saved) {
     b.minutes += mins;
@@ -199,7 +198,7 @@ function renderSummary(root) {
   root.innerHTML = `
     <header class="bar"><a class="back" href="#/" aria-label="Zurück">‹</a><div class="bar-title"><span class="ko">복습</span> Abrufen</div><div class="bar-meta"></div></header>
     <main class="recall center">
-      ${b.done ? '<div class="pip-slot"></div>' : '<div class="stamp">…</div>'}
+      <div class="stamp">${b.done ? '✓' : '…'}</div>
       <p class="big">${ses.done} Karten in ${mins} Min</p>
       <p class="small">Schlecht ${rt[1]} · Geht so ${rt[2]} · Gut ${rt[3]} · Sehr gut ${rt[4]}</p>
       <p class="small">${left ? `Noch ${left} fällig. Die laufen nicht weg.` : 'Alles Fällige ist erledigt.'}</p>
@@ -209,7 +208,6 @@ function renderSummary(root) {
       </div>
     </main>`;
   root.querySelector('#more')?.addEventListener('click', () => startRecall(5));
-  mountCheer(root);
 }
 
 export const recallActive = () => !!ses;
