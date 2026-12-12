@@ -2,7 +2,7 @@
 // Pull: folders, decks, cards and the settings row, incrementally by server_updated_at.
 // Push: only cards rated here (whole card, updated_at = local change time) and this device's day log.
 // Conflicts: like „Lernen“ – the newer change (updatedAt) wins.
-import { S, save, isTest, deviceId, logDay } from './store.js';
+import { S, save, isTest, deviceId, logDay, onSave } from './store.js';
 import { mergeReise } from './reise.js';
 
 const SUPABASE_URL = 'https://pjearscszkvvbxipgrkm.supabase.co';
@@ -13,6 +13,16 @@ const AUTH_KEY = 'karteikarten-auth';
 const PAGE = 1000;
 const TR = 'seoul-transkript-'; // meta rows with one transcript each (ignored by „Lernen“, which only reads meta/settings)
 const OVERLAP_MS = 60 * 1000;
+// Done stations per day (S.blocks) as one meta row, so the path on the phone and on the Mac match (12.12.2026; before, blocks stayed on each device)
+const BLOCKS_ROW = 'seoul-blocks';
+const BLOCK_DAYS = 28;
+const recentBlocks = () => Object.fromEntries(Object.keys(S.blocks ?? {}).sort().slice(-BLOCK_DAYS).map((d) => [d, S.blocks[d]]));
+onSave(() => {
+  if (isTest || !S.sync || S.sync.dirtyMeta?.[BLOCKS_ROW]) return;
+  if (JSON.stringify(recentBlocks()) === S.sync.blocksSent) return;
+  (S.sync.dirtyMeta ??= {})[BLOCKS_ROW] = true;
+  later(3000);
+});
 
 let client = null;
 let user = null;
@@ -129,6 +139,7 @@ function apply(row) {
     }
     if (row.id === 'seoul-reise') return mergeReise(row.data);
     if (row.id === 'seoul-werkstatt') return mergeWerkstatt(row.data);
+    if (row.id === BLOCKS_ROW) return mergeBlocks(row.data);
     if (row.id.startsWith(TR)) {
       const id = row.id.slice(TR.length);
       if (S.transcripts?.[id]) return false;
@@ -176,6 +187,7 @@ async function push(c) {
   for (const id of ids) delete S.sync.dirty[id];
   for (const id of nodeIds) delete S.sync.dirtyNodes[id];
   for (const id of metaIds) delete S.sync.dirtyMeta[id];
+  if (metaIds.includes(BLOCKS_ROW)) S.sync.blocksSent = JSON.stringify(recentBlocks());
   for (const day of days) delete S.sync.dirtyLog[day];
   save();
 }
@@ -194,12 +206,30 @@ export function markNode(id) {
   later(2000);
 }
 
-const metaData = (id) => (id === 'seoul-werkstatt' ? { sentences: S.sentences ?? [], mistakes: S.mistakes ?? [] } : id === 'seoul-reise' ? S.reise ?? null : id.startsWith(TR) ? S.transcripts?.[id.slice(TR.length)] ?? null : null);
+const metaData = (id) => (id === BLOCKS_ROW ? recentBlocks() : id === 'seoul-werkstatt' ? { sentences: S.sentences ?? [], mistakes: S.mistakes ?? [] } : id === 'seoul-reise' ? S.reise ?? null : id.startsWith(TR) ? S.transcripts?.[id.slice(TR.length)] ?? null : null);
 
 export function markMeta(id) {
   (S.sync.dirtyMeta ??= {})[id] = true;
   save();
   later(1000);
+}
+
+/** Done stations from other devices: done if done anywhere, minutes/reviews the larger value, other fields (e.g. today's grammar pattern) only if missing here. */
+function mergeBlocks(r) {
+  let changed = false;
+  for (const [day, blocks] of Object.entries(r ?? {})) {
+    for (const [name, x] of Object.entries(blocks ?? {})) {
+      const mine = ((S.blocks[day] ??= {})[name] ??= { done: false, minutes: 0, reviews: 0 });
+      for (const [k, v] of Object.entries(x ?? {})) {
+        const nv = k === 'done' ? mine.done || !!v : k === 'minutes' || k === 'reviews' ? Math.max(mine[k] ?? 0, v ?? 0) : mine[k] ?? v;
+        if (nv !== mine[k]) {
+          mine[k] = nv;
+          changed = true;
+        }
+      }
+    }
+  }
+  return changed;
 }
 
 /** Union of sentences and mistakes from other devices (key: day + text / day + kind + wrong + right). */
