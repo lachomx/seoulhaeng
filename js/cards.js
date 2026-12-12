@@ -171,7 +171,9 @@ export function wordCard(w) {
 export function isGrammar(c) {
   const name = S.nodes[c?.deckId]?.name ?? '';
   const home = c?.activeOf ? S.nodes[S.cards[c.activeOf]?.deckId]?.name ?? '' : '';
-  return /grammatik/i.test(name) || /grammatik/i.test(home);
+  // Cards the daily plan moved into „Lernen“ keep their source deck in origin (fix 12.12.2026)
+  const origin = S.nodes[c?.origin]?.name ?? '';
+  return /grammatik/i.test(name) || /grammatik/i.test(home) || /grammatik/i.test(origin);
 }
 
 /**

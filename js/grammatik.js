@@ -39,24 +39,33 @@ function grammarCards() {
 export function dueGrammar(now = Date.now()) {
   return grammarCards().filter((c) => c.state !== 'new' && c.due <= now).sort((a, b) => a.due - b.due);
 }
-/** Today's new pattern: fixed for the day once picked. From today's „Lernen“ deck if there is one, else the next new card of the grammar decks (02 → 11 → 16). */
-export function newGrammarToday() {
-  const id = S.blocks?.[todayKey()]?.grammatik?.newId;
-  if (id) {
-    const c = S.cards[id];
-    return c && c.state === 'new' ? c : null;
-  }
-  const fromPlan = newToday().find((c) => isGrammar(c) && grammarParts(c));
-  if (fromPlan) return fromPlan;
+const MAX_NEW = 2; // Aron 12.12.2026: with a backlog (a missed day) two new patterns per day, never more
+/**
+ * Today's new patterns, oldest first; fixed for the day once picked (blocks[day].grammatik.newIds, older days: newId).
+ * From today's „Lernen“ deck: one, or two if more are waiting there (backlog of a missed day).
+ * Without a „Lernen“ deck: the next new card of the grammar decks (02 → 11 → 16 → 19).
+ */
+export function newGrammarList() {
+  const b = S.blocks?.[todayKey()]?.grammatik;
+  const ids = b?.newIds ?? (b?.newId ? [b.newId] : null);
+  if (ids) return ids.map((id) => S.cards[id]).filter((c) => c && c.state === 'new');
+  const fromPlan = newToday().filter((c) => isGrammar(c) && grammarParts(c));
+  if (fromPlan.length) return fromPlan.slice(0, MAX_NEW);
   const name = (c) => S.nodes[c.deckId]?.name ?? '';
-  return grammarCards().filter((c) => c.state === 'new').sort((a, b) => name(a).localeCompare(name(b), 'de', { numeric: true }) || a.createdAt - b.createdAt)[0] ?? null;
+  return grammarCards().filter((c) => c.state === 'new').sort((a, b) => name(a).localeCompare(name(b), 'de', { numeric: true }) || a.createdAt - b.createdAt).slice(0, 1);
 }
+export const newGrammarToday = () => newGrammarList()[0] ?? null;
 
 export function startGrammatik() {
-  const fresh = newGrammarToday();
+  const queue = newGrammarList();
+  const fresh = queue.shift() ?? null;
   const due = dueGrammar().slice(0, MAX_REVIEWS);
-  ses = { fresh, due, idx: 0, step: fresh ? 'intro' : due.length ? 'review' : 'write', ex: 0, task: null, wrong: [], done: 0, written: false, ended: false };
-  if (fresh) block(todayKey(), 'grammatik').newId = fresh.id;
+  ses = { fresh, queue, nNew: (fresh ? 1 : 0) + queue.length, due, idx: 0, step: fresh ? 'intro' : due.length ? 'review' : 'write', ex: 0, task: null, wrong: [], done: 0, written: false, ended: false };
+  if (fresh) {
+    const b = block(todayKey(), 'grammatik');
+    b.newIds ??= [fresh, ...queue].map((c) => c.id);
+    b.newId ??= fresh.id;
+  }
   if (location.hash === '#/grammatik') window.dispatchEvent(new HashChangeEvent('hashchange'));
   else location.hash = '#/grammatik';
 }
@@ -89,9 +98,10 @@ function intro(root) {
   const e = entryFor(g.pattern);
   const examples = [{ ko: g.example, de: g.translation }, ...(e?.beispiele ?? [])]
     .filter((x, i, all) => all.findIndex((y) => y.ko.replace(/\s/g, '') === x.ko.replace(/\s/g, '')) === i);
-  root.innerHTML = `${header('Neu')}
+  const nr = ses.nNew - ses.queue.length;
+  root.innerHTML = `${header(ses.nNew > 1 ? `Neu ${nr}/${ses.nNew}` : 'Neu')}
     <main class="recall gram">
-      <p class="gram-tag">Neues Muster</p>
+      <p class="gram-tag">Neues Muster${ses.nNew > 1 ? ` ${nr} von ${ses.nNew}${nr === 1 ? ' · nachgeholt' : ''}` : ''}</p>
       <div class="card-face ko gram-head">${esc(g.pattern)}</div>
       <p class="gram-meaning">${esc(g.meaning)}</p>
       <section class="gram-box">
@@ -123,7 +133,9 @@ function intro(root) {
 /** The new card counts as learned once: it gets its first rating and enters the review cycle. */
 function learned(root) {
   rateCard(ses.fresh, 3);
-  ses.fresh = null;
+  ses.fresh = ses.queue.shift() ?? null;
+  ses.ex = 0;
+  if (ses.fresh) return next(root, 'intro');
   next(root, ses.due.length ? 'review' : 'write');
 }
 
@@ -418,7 +430,7 @@ function summary(root) {
     <main class="recall center">
       <div class="pip-slot"></div>
       <p class="big">Grammatik geschafft</p>
-      <p class="small">${[b.newId ? '1 neues Muster' : '', ses.done - (b.newId ? 1 : 0) > 0 ? `${ses.done - (b.newId ? 1 : 0)} wiederholt` : '', ses.written ? 'eigener Satz für Ji Yeong' : ''].filter(Boolean).join(' · ') || 'Für heute erledigt'}</p>
+      <p class="small">${[ses.nNew ? `${ses.nNew} ${ses.nNew > 1 ? 'neue Muster' : 'neues Muster'}` : '', ses.done - ses.nNew > 0 ? `${ses.done - ses.nNew} wiederholt` : '', ses.written ? 'eigener Satz für Ji Yeong' : ''].filter(Boolean).join(' · ') || 'Für heute erledigt'}</p>
       ${left ? `<p class="small">Noch ${left} fällig, die kommen morgen dran.</p>` : ''}
       <a class="btn primary" href="#/">Zurück zu Heute</a>
     </main>`;
