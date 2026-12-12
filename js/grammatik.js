@@ -87,7 +87,8 @@ function intro(root) {
   const c = ses.fresh;
   const g = grammarParts(c);
   const e = entryFor(g.pattern);
-  const examples = [{ ko: g.example, de: g.translation }, ...(e?.beispiele ?? [])];
+  const examples = [{ ko: g.example, de: g.translation }, ...(e?.beispiele ?? [])]
+    .filter((x, i, all) => all.findIndex((y) => y.ko.replace(/\s/g, '') === x.ko.replace(/\s/g, '')) === i);
   root.innerHTML = `${header('Neu')}
     <main class="recall gram">
       <p class="gram-tag">Neues Muster</p>
@@ -145,8 +146,7 @@ function exercise(root) {
       </main>`;
   };
   const solution = (ok, extra = '') => `
-    <p class="yours ${ok === null ? '' : ok ? 'ok' : 'off'}">${ok === null ? '' : ok ? '<em>Richtig.</em>' : '<em>So ist es richtig:</em>'}</p>
-    <div class="card-back gram-sol"><div class="ko">${esc(x.loesung ?? x.answer ?? '')}</div>${x.de ? `<div><i>${esc(x.de)}</i></div>` : ''}${extra}</div>
+    <div class="card-back gram-sol">${ok === null ? '' : `<p class="gram-verdict ${ok ? 'ok' : 'off'}">${ok ? 'Richtig.' : 'So ist es richtig:'}</p>`}<div class="ko">${esc(x.loesung ?? x.answer ?? '')}</div>${x.de ? `<div><i>${esc(x.de)}</i></div>` : ''}${extra}</div>
     <button class="btn primary wide" id="next">Weiter</button>`;
   const showSolution = (ok) => {
     root.querySelector('#ans').innerHTML = solution(ok);
@@ -217,6 +217,25 @@ function exercise(root) {
       }));
     };
     draw();
+  } else if (x.type === 'dialog') {
+    // { type, aufgabe?, a: "가 …", hinweis?: "Stichwörter", options: [3 answers of 나], answer, de? }
+    // Like the textbook's „대화를 완성하십시오“, but you pick the fitting answer instead of typing it.
+    const opts = [...x.options].sort(() => Math.random() - 0.5);
+    frame(x.aufgabe ?? 'Welche Antwort passt mit dem Muster?', `
+      <div class="gram-chat"><span class="gram-who">가</span><p class="ko">${esc(x.a)}</p></div>
+      ${x.hinweis ? `<p class="small">Stichwörter: <span class="ko">${esc(x.hinweis)}</span></p>` : ''}
+      <div class="gram-opts ko">${opts.map((o, i) => `<button class="gram-opt" data-o="${i}"><span class="gram-who">나</span> ${esc(o)}</button>`).join('')}</div>
+      <div id="ans"></div>`);
+    root.querySelectorAll('.gram-opt').forEach((b) => b.addEventListener('click', () => {
+      const pick = opts[Number(b.dataset.o)];
+      root.querySelectorAll('.gram-opt').forEach((y) => {
+        const o = opts[Number(y.dataset.o)];
+        y.disabled = true;
+        y.classList.add(o === x.answer ? 'right' : o === pick ? 'wrong' : 'dim');
+      });
+      x.loesung ??= x.answer;
+      showSolution(pick === x.answer);
+    }));
   } else {
     // „transform“ and anything else from the book: do it in your head or on paper, then compare
     // { type: "transform", aufgabe, ko, loesung, de? }
