@@ -1,0 +1,1421 @@
+{
+ "_format": {
+  "erklaerung": "Was das Muster macht, 2–4 kurze Sätze, Zeilenumbruch mit \\n",
+  "formen": "optional, ersetzt die Formen der Karte",
+  "beispiele": "weitere Beispiele [{ko, de}], das Beispiel der Karte kommt automatisch zuerst",
+  "uebungen": "choice {ko mit ___, options, answer, de} · gap {ko mit ___, answer, tipp?, de} · order {parts in richtiger Reihenfolge, de} · transform {aufgabe, ko, loesung, de}; alle mit optional aufgabe",
+  "hinweis": "optional, kurze Warnung (z. B. typischer Fehler)",
+  "quelle": "z. B. Yonsei 3, S. 45"
+ },
+ "patterns": {
+  "-다고 하던데": {
+   "deck": "02",
+   "bedeutung": "Gehörtes weitergeben + Vorschlag („Ich habe gehört, …, also …“)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-는 대로": {
+   "deck": "02",
+   "bedeutung": "sobald, direkt nachdem; (auch) so wie",
+   "erklaerung": "-는 대로 hängt an den Stamm von Handlungsverben und heißt „sobald …, (dann) gleich …“: Die zweite Handlung folgt direkt auf die erste.\nDer zweite Teil ist meist eine Absicht, Bitte oder ein Vorschlag (-(으)ㄹ게요, -(으)세요, -(으)ㅂ시다), nicht die Vergangenheit.\nZweite Bedeutung: „so wie“ (들은 대로 = so wie ich es gehört habe).",
+   "formen": null,
+   "beispiele": [
+    {
+     "ko": "집에 도착하는 대로 전화할게요.",
+     "de": "Sobald ich zu Hause bin, rufe ich an."
+    }
+   ],
+   "uebungen": [
+    {
+     "type": "choice",
+     "ko": "수업이 끝나___ 바로 갈게요.",
+     "options": [
+      "는 대로",
+      "는데"
+     ],
+     "answer": "는 대로",
+     "de": "Sobald der Unterricht vorbei ist, komme ich sofort."
+    },
+    {
+     "type": "gap",
+     "ko": "결과가 나오___ 알려 드릴게요.",
+     "answer": "는 대로",
+     "tipp": "sobald",
+     "de": "Sobald das Ergebnis da ist, sage ich Ihnen Bescheid."
+    },
+    {
+     "type": "order",
+     "parts": [
+      "비가",
+      "그치는 대로",
+      "출발합시다."
+     ],
+     "de": "Sobald der Regen aufhört, fahren wir los."
+    },
+    {
+     "type": "transform",
+     "aufgabe": "Verbinde beide Teile mit -는 대로.",
+     "ko": "한국에 도착하다 + 연락하다",
+     "loesung": "한국에 도착하는 대로 연락할게요.",
+     "de": "Sobald ich in Korea ankomme, melde ich mich."
+    }
+   ],
+   "hinweis": null,
+   "quelle": "Beispiel von Claude (Format-Test), durch Übungen aus dem Lehrbuch ersetzen"
+  },
+  "-기는 하다": {
+   "deck": "02",
+   "bedeutung": "Es stimmt zwar, dass … (aber …)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-다니": {
+   "deck": "02",
+   "bedeutung": "Überraschung, Unglauben („Dass …! Kaum zu glauben, dass …“)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ 만하다": {
+   "deck": "02",
+   "bedeutung": "es lohnt sich; es ist (gut) machbar",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-ㄴ/는답니다": {
+   "deck": "02",
+   "bedeutung": "jmd. freundlich eine neue Information mitteilen (oft Erzählton)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ 뿐만 아니라": {
+   "deck": "02",
+   "bedeutung": "nicht nur …, sondern auch …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "N(이)며 N(이)며": {
+   "deck": "02",
+   "bedeutung": "Aufzählung („… und … und so weiter“)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "N만 못하다": {
+   "deck": "02",
+   "bedeutung": "nicht so gut wie N",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-기도 하다": {
+   "deck": "02",
+   "bedeutung": "auch (manchmal) …; mal …, mal …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ걸요": {
+   "deck": "02",
+   "bedeutung": "subjektive, unsichere Vermutung („ich schätze, …“)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-거나 -거나 하면": {
+   "deck": "02",
+   "bedeutung": "wenn man A (oder B) macht, dann …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-느라고": {
+   "deck": "02",
+   "bedeutung": "weil ich mit … beschäftigt war (oft als Entschuldigung)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-ㄴ/는단 말이다": {
+   "deck": "02",
+   "bedeutung": "Nachdruck oder Nachfrage („Ich sage doch, …“ / „Du meinst also …?“)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-아/어다가": {
+   "deck": "02",
+   "bedeutung": "mit einem Objekt etwas tun und es dann woanders weiterverwenden",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄴ/는 걸 보니": {
+   "deck": "02",
+   "bedeutung": "aus einer Beobachtung schließen („So wie es aussieht, …“)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-기만 하면 되다": {
+   "deck": "02",
+   "bedeutung": "man muss nur …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-곤 하다": {
+   "deck": "02",
+   "bedeutung": "etw. gewohnheitsmäßig (oft früher) immer wieder tun",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-건 -건": {
+   "deck": "02",
+   "bedeutung": "egal ob A oder B",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄴ/는 사이에": {
+   "deck": "02",
+   "bedeutung": "während (kurz) …, passierte etwas",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-거든요": {
+   "deck": "02",
+   "bedeutung": "Begründung, die der andere noch nicht kennt („… nämlich“)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-잖아요": {
+   "deck": "02",
+   "bedeutung": "Bekanntes betonen („… doch, wie du weißt“)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-더라고요": {
+   "deck": "02",
+   "bedeutung": "selbst Erlebtes oder Beobachtetes berichten",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-던데(요)": {
+   "deck": "02",
+   "bedeutung": "Beobachtung als Hintergrund oder sanfter Einwand",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-더니": {
+   "deck": "02",
+   "bedeutung": "Beobachtung, dann Veränderung oder Folge",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-는 바람에": {
+   "deck": "02",
+   "bedeutung": "unerwartete (meist negative) Ursache",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ 뻔하다": {
+   "deck": "02",
+   "bedeutung": "beinahe passiert sein",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ수록": {
+   "deck": "02",
+   "bedeutung": "je …, desto …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-도록": {
+   "deck": "02",
+   "bedeutung": "damit, so dass; bis (Zeitpunkt)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-다가": {
+   "deck": "02",
+   "bedeutung": "während …, dann (Handlung wird unterbrochen oder wechselt)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-대요 / -래요": {
+   "deck": "02",
+   "bedeutung": "indirekte Rede („er/sie sagt, …“)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ 테니까": {
+   "deck": "02",
+   "bedeutung": "Absicht oder Vermutung als Grund („Ich mache …, also …“)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄴ/는 김에": {
+   "deck": "02",
+   "bedeutung": "bei der Gelegenheit, wenn man schon …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-아/어 가지고": {
+   "deck": "02",
+   "bedeutung": "weil, und dann (umgangssprachlich, sehr häufig)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)려던 참이다": {
+   "deck": "02",
+   "bedeutung": "gerade vorhaben, etw. zu tun",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ 텐데": {
+   "deck": "11",
+   "bedeutung": "Vermutung als Hintergrund („…, wo doch bestimmt …“)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-았/었더라면": {
+   "deck": "11",
+   "bedeutung": "irreale Vergangenheit („wenn ich … hätte, dann …“)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ 걸 그랬다": {
+   "deck": "11",
+   "bedeutung": "Bedauern („hätte ich doch …“)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ까 봐(서)": {
+   "deck": "11",
+   "bedeutung": "aus Sorge, dass … (vorbeugend)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ 리가 없다": {
+   "deck": "11",
+   "bedeutung": "es ist unmöglich, dass …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-다 보면": {
+   "deck": "11",
+   "bedeutung": "wenn man … immer weiter tut, dann (irgendwann)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-다 보니(까)": {
+   "deck": "11",
+   "bedeutung": "durch wiederholtes Tun hat sich ergeben, dass …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-고 말다": {
+   "deck": "11",
+   "bedeutung": "am Ende doch (ungewollt) …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄴ 채(로)": {
+   "deck": "11",
+   "bedeutung": "im Zustand von … (unverändert)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-는 척하다": {
+   "deck": "11",
+   "bedeutung": "so tun, als ob",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ 겸": {
+   "deck": "11",
+   "bedeutung": "zugleich um … (mehrere Zwecke)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄴ/는 데다가": {
+   "deck": "11",
+   "bedeutung": "außerdem noch, obendrein",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ 정도로": {
+   "deck": "11",
+   "bedeutung": "so sehr, dass …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-는 탓에": {
+   "deck": "11",
+   "bedeutung": "wegen (negative Ursache, Schuld)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-아/어 봤자": {
+   "deck": "11",
+   "bedeutung": "selbst wenn man …, bringt es nichts",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-더라도": {
+   "deck": "11",
+   "bedeutung": "auch wenn (angenommen)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄴ/는 반면(에)": {
+   "deck": "11",
+   "bedeutung": "während, dagegen (Gegensatz)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-는 한": {
+   "deck": "11",
+   "bedeutung": "soweit, solange",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-기 마련이다": {
+   "deck": "11",
+   "bedeutung": "es ist ganz natürlich, dass …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ 게 아니라": {
+   "deck": "11",
+   "bedeutung": "statt nur …, lieber …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-고 보니": {
+   "deck": "11",
+   "bedeutung": "nachdem …, merke ich (Erkenntnis)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-나 보다 / -(으)ㄴ가 보다": {
+   "deck": "11",
+   "bedeutung": "wohl, anscheinend (Vermutung aus Beobachtung)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ 모양이다": {
+   "deck": "11",
+   "bedeutung": "es sieht danach aus, dass …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-다시피": {
+   "deck": "11",
+   "bedeutung": "wie Sie wissen / wie man sieht",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄴ/는 셈이다": {
+   "deck": "11",
+   "bedeutung": "praktisch, sozusagen (unterm Strich)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-는 수밖에 없다": {
+   "deck": "11",
+   "bedeutung": "keine andere Wahl haben als …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-기 십상이다": {
+   "deck": "11",
+   "bedeutung": "es passiert leicht, dass … (negativ)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-았/었더니": {
+   "deck": "11",
+   "bedeutung": "ich habe … getan, und daraufhin (Folge)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-아/어서 그런지": {
+   "deck": "11",
+   "bedeutung": "vielleicht weil …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-다고 해서": {
+   "deck": "11",
+   "bedeutung": "nur weil …, heißt das nicht",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ 줄 몰랐다": {
+   "deck": "11",
+   "bedeutung": "nicht gedacht haben, dass …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ 바에(야)": {
+   "deck": "11",
+   "bedeutung": "wenn schon …, dann lieber …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-느니 (차라리)": {
+   "deck": "11",
+   "bedeutung": "lieber … als …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-기는커녕": {
+   "deck": "11",
+   "bedeutung": "geschweige denn; statt …, sogar das Gegenteil",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "N조차": {
+   "deck": "11",
+   "bedeutung": "nicht einmal",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "N마저": {
+   "deck": "11",
+   "bedeutung": "sogar (auch noch das Letzte, negativ)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "N치고": {
+   "deck": "11",
+   "bedeutung": "für einen …, dafür dass",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "N만 해도": {
+   "deck": "11",
+   "bedeutung": "noch (zu einem Zeitpunkt); allein schon",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-아/어 놓다": {
+   "deck": "11",
+   "bedeutung": "etw. vorab erledigen und so lassen",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-아/어 두다": {
+   "deck": "11",
+   "bedeutung": "für später bereithalten, festhalten",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)라고 하다": {
+   "deck": "11",
+   "bedeutung": "indirekte Aufforderung („…, ich solle …“)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-자고 하다": {
+   "deck": "11",
+   "bedeutung": "indirekter Vorschlag („…, wir sollten …“)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-냐고 하다/묻다": {
+   "deck": "11",
+   "bedeutung": "indirekte Frage („… fragte, ob/wie …“)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-아/어 가다": {
+   "deck": "11",
+   "bedeutung": "allmählich weiter (Prozess in die Zukunft)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-아/어 오다": {
+   "deck": "11",
+   "bedeutung": "etw. seit langem bis jetzt tun",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-던": {
+   "deck": "11",
+   "bedeutung": "früher (wiederholt oder unabgeschlossen)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-았/었던": {
+   "deck": "11",
+   "bedeutung": "(einmalig) vergangen, abgeschlossen",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ 지경이다": {
+   "deck": "11",
+   "bedeutung": "so sehr, dass man fast …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-는 둥 마는 둥": {
+   "deck": "11",
+   "bedeutung": "halbherzig, kaum richtig",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-기에는": {
+   "deck": "11",
+   "bedeutung": "für … (Maßstab: zu viel/zu wenig)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-든지": {
+   "deck": "11",
+   "bedeutung": "egal ob …; oder",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ 뿐이다": {
+   "deck": "11",
+   "bedeutung": "nur, bloß",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ 법하다": {
+   "deck": "11",
+   "bedeutung": "es ist verständlich, gut möglich, dass …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄴ/는다면": {
+   "deck": "11",
+   "bedeutung": "falls (hypothetisch)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄴ/는 대신(에)": {
+   "deck": "11",
+   "bedeutung": "dafür; stattdessen",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ 만큼": {
+   "deck": "11",
+   "bedeutung": "so viel/so sehr, dass …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-도록 하다": {
+   "deck": "11",
+   "bedeutung": "dafür sorgen, sich bemühen, dass …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-기 나름이다": {
+   "deck": "11",
+   "bedeutung": "es hängt davon ab, wie man …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ 따름이다": {
+   "deck": "11",
+   "bedeutung": "nichts als … (förmlich)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ 만도 하다": {
+   "deck": "11",
+   "bedeutung": "kein Wunder, dass …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ지라도": {
+   "deck": "11",
+   "bedeutung": "selbst wenn (stark, eher schriftlich)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄴ/는 이상": {
+   "deck": "16",
+   "bedeutung": "da nun einmal …, wenn schon …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-는 데 (도움이 되다)": {
+   "deck": "16",
+   "bedeutung": "für, beim (Zweck)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-는 통에": {
+   "deck": "16",
+   "bedeutung": "wegen (lästiger Umstand)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄴ/는 만큼": {
+   "deck": "16",
+   "bedeutung": "so viel wie, in dem Maße wie",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-기에 망정이지": {
+   "deck": "16",
+   "bedeutung": "zum Glück …, sonst …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-았/었다가": {
+   "deck": "16",
+   "bedeutung": "tat …, und dann (Rückgängig oder Wechsel)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-고서야": {
+   "deck": "16",
+   "bedeutung": "erst nachdem …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-는데도": {
+   "deck": "16",
+   "bedeutung": "obwohl, trotz",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-아/어야": {
+   "deck": "16",
+   "bedeutung": "nur wenn …, (erst dann)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-아/어야겠다": {
+   "deck": "16",
+   "bedeutung": "ich sollte wohl (Entschluss)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ 테고": {
+   "deck": "16",
+   "bedeutung": "wird wohl … und auch",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-는 법이다": {
+   "deck": "16",
+   "bedeutung": "so ist das nun mal (Regel)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄴ/는 듯하다": {
+   "deck": "16",
+   "bedeutung": "es scheint (eher schriftlich)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ 듯 말 듯": {
+   "deck": "16",
+   "bedeutung": "fast …, aber doch nicht",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-기 무섭게": {
+   "deck": "16",
+   "bedeutung": "kaum dass …, schon",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-자": {
+   "deck": "16",
+   "bedeutung": "als, sobald (eher schriftlich)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄴ/는 가운데": {
+   "deck": "16",
+   "bedeutung": "inmitten, während",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄴ 나머지": {
+   "deck": "16",
+   "bedeutung": "so sehr …, dass (Folge)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ락 말락": {
+   "deck": "16",
+   "bedeutung": "gerade so, um ein Haar",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-다 못해": {
+   "deck": "16",
+   "bedeutung": "konnte nicht mehr länger …, also",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-는 한편": {
+   "deck": "16",
+   "bedeutung": "zugleich, nebenbei",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-는 셈 치다": {
+   "deck": "16",
+   "bedeutung": "etw. als … betrachten, so tun als ob",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-고 해서": {
+   "deck": "16",
+   "bedeutung": "unter anderem weil",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ 게 뻔하다": {
+   "deck": "16",
+   "bedeutung": "es ist klar, dass …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-아/어 대다": {
+   "deck": "16",
+   "bedeutung": "ständig, unablässig (negativ)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄴ 끝에": {
+   "deck": "16",
+   "bedeutung": "nach langem …, schließlich",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-기 일쑤이다": {
+   "deck": "16",
+   "bedeutung": "oft (gewohnheitsmäßig, negativ)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-는 수가 있다": {
+   "deck": "16",
+   "bedeutung": "es kann passieren, dass …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)ㄹ 겨를이 없다": {
+   "deck": "16",
+   "bedeutung": "keine Zeit haben für …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-다니요": {
+   "deck": "16",
+   "bedeutung": "Wie, Sie …? (ungläubige Rückfrage)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-거든 (Bedingung)": {
+   "deck": "16",
+   "bedeutung": "falls, wenn (mit Bitte oder Aufforderung)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-아/어 보니(까)": {
+   "deck": "16",
+   "bedeutung": "als ich es selbst erlebte, merkte ich …",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-지 그래요?": {
+   "deck": "16",
+   "bedeutung": "warum … nicht? (Vorschlag)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "-(으)려다가": {
+   "deck": "16",
+   "bedeutung": "wollte …, aber dann",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "N(으)로 인해": {
+   "deck": "16",
+   "bedeutung": "aufgrund (eher schriftlich)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "N에 비해(서)": {
+   "deck": "16",
+   "bedeutung": "im Vergleich zu",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "N에 따라": {
+   "deck": "16",
+   "bedeutung": "je nach",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "N을/를 통해(서)": {
+   "deck": "16",
+   "bedeutung": "durch, mittels",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "N(이)야말로": {
+   "deck": "16",
+   "bedeutung": "gerade, genau das (Betonung)",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "N(이)나마": {
+   "deck": "16",
+   "bedeutung": "wenn auch nur",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  },
+  "N은/는 물론(이고)": {
+   "deck": "16",
+   "bedeutung": "nicht nur …, natürlich auch",
+   "erklaerung": "",
+   "formen": null,
+   "beispiele": [],
+   "uebungen": [],
+   "hinweis": null,
+   "quelle": null
+  }
+ }
+}

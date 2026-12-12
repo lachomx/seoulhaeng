@@ -3,6 +3,7 @@ import { load, S, isTest, resetTo } from './store.js';
 import { initSync, onStatus, signIn, signOut, getStatus } from './sync.js';
 import { renderHome } from './home.js';
 import { renderRecall } from './recall.js';
+import { renderGrammatik } from './grammatik.js';
 import { renderWerkstatt } from './werkstatt.js';
 import { renderSprechen } from './sprechen.js';
 import { renderReise, renderAnker } from './reise.js';
@@ -18,6 +19,7 @@ function route() {
   if (r !== '/') window.scrollTo(0, 0); // the path page scrolls itself to Pip
   if (r === '/abrufen') return renderRecall(root);
   if (r === '/werkstatt') return renderWerkstatt(root);
+  if (r === '/grammatik') return renderGrammatik(root);
   if (r === '/sprechen') return renderSprechen(root);
   if (r === '/reise' || r.startsWith('/reise/')) renderReise(root, r.slice(7));
   else if (r === '/anker') renderAnker(root);

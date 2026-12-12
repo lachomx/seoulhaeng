@@ -68,7 +68,7 @@ a { color: var(--accent); }
   background: var(--paper); border: 0; border-radius: var(--radius); box-shadow: var(--shadow);
   padding: 26px 20px; font-size: 24px; line-height: 1.45; text-align: center;
 }
-.card-face.ko, .card-back.ko { font-family: var(--ko); font-size: 27px; }
+.card-face.ko, .card-back.ko { font-family: var(--ko); font-size: 27px; word-break: keep-all; }
 .card-back { box-shadow: inset 0 0 0 2px var(--accent-soft), var(--shadow); }
 .icon-btn { justify-self: center; font: inherit; font-size: 15px; color: var(--accent); background: none; border: 0; padding: 4px 10px; cursor: pointer; }
 .answer { display: grid; gap: 10px; }
@@ -87,6 +87,38 @@ a { color: var(--accent); }
 .rate small { color: var(--muted); font-size: 12px; }
 .rate.r1 b { color: var(--red); } .rate.r3 b { color: var(--ok); } .rate.r4 b { color: var(--accent); }
 .rate.suggest { border: 2px solid var(--accent); }
+/* grammar: tap instead of typing */
+.gram-tag { margin: 0; font-size: 12px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.gram-ko { font-size: 22px; line-height: 1.5; }
+.gram-pat { display: block; width: fit-content; margin: 0 auto 8px; padding: 3px 12px; border-radius: 999px; background: var(--honey-soft); font-size: 16px; font-weight: 650; }
+.gram-de { font-size: 19px; line-height: 1.45; }
+.gram-opts { display: grid; gap: 8px; }
+.gram-opts.ko .gram-opt { font-family: var(--ko); font-size: 18px; }
+.gram-opt { font: inherit; font-size: 16px; text-align: left; line-height: 1.35; padding: 13px 16px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.gram-opt:active { transform: scale(0.98); }
+.gram-opt.right { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 10%, var(--paper)); }
+.gram-opt.wrong { border-color: var(--red); background: color-mix(in srgb, var(--red) 8%, var(--paper)); }
+.gram-opt.dim { opacity: 0.45; }
+.gram-sol { display: grid; gap: 6px; text-align: left; font-size: 16px; line-height: 1.45; }
+.gram-sol .ko { font-family: var(--ko); font-size: 18px; word-break: keep-all; }
+.gram-forms { color: var(--muted); font-size: 14px; }
+.gram-head { font-size: 30px; font-weight: 700; padding: 22px 16px; }
+.gram-meaning { margin: -4px 0 0; text-align: center; font-size: 17px; font-weight: 600; }
+.gram-box { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+.gram-box h4 { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.gram-box p { margin: 0; font-size: 16px; line-height: 1.5; }
+.gram-ex { display: flex; gap: 8px; align-items: flex-start; padding: 6px 0; }
+.gram-ex .ko { font-family: var(--ko); font-size: 18px; word-break: keep-all; }
+.gram-ex .muted { font-size: 14px; }
+.icon-btn.small { padding: 2px 6px; font-size: 14px; }
+.gram-mini { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; padding: 10px 14px; border-radius: 14px; background: var(--honey-soft); }
+.gram-mini b { font-size: 18px; } .gram-mini span { font-size: 15px; }
+.gram-built { min-height: 54px; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; border-radius: 14px; border: 1.5px dashed var(--line); align-items: center; }
+.gram-tiles { display: flex; flex-wrap: wrap; gap: 8px; }
+.gram-tile { font: inherit; font-family: var(--ko); font-size: 18px; padding: 9px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.gram-tile.on { background: var(--honey-soft); border-color: var(--honey); }
+.gram-sol details summary { cursor: pointer; color: var(--accent); font-size: 14px; }
+.node.k-grammatik { }
 .big { font-family: var(--round); font-size: 24px; font-weight: 750; margin: 0; letter-spacing: -0.01em; }
 .stamp {
   width: 84px; height: 84px; border-radius: 50%; border: 3px solid var(--red); color: var(--red);

@@ -3,7 +3,8 @@
 // one field further for every finished block (P10: R61–R63 for the day plan; the path itself is design, not evidence).
 import { S, block, isTest } from './store.js';
 import { dayKey, addDays } from './scheduler.js';
-import { dueCards, newToday, koreanDeckIds } from './cards.js';
+import { vocabDue as dueCards, vocabNew as newToday, koreanDeckIds } from './cards.js';
+import { startGrammatik, dueGrammar, newGrammarToday } from './grammatik.js';
 import { startRecall } from './recall.js';
 import { startWerkstatt } from './werkstatt.js';
 import { currentStage, stepsFor, EXERCISES, todayKey, today } from './content.js';
@@ -28,12 +29,15 @@ const KIND = {
   recall: { ko: '복습', de: 'Abrufen' },
   werkstatt: { ko: '공방', de: 'Werkstatt' },
   sprechen: { ko: '대화', de: 'Sprechen' },
+  grammatik: { ko: '문법', de: 'Grammatik' },
 };
+const BLOCKS = ['recall', 'grammatik', 'werkstatt', 'sprechen'];
 
 export const ICON = {
   recall: '<svg viewBox="0 0 24 24"><rect x="3.5" y="7" width="13" height="13" rx="3"/><path d="M8 4h9.5A3 3 0 0 1 20.5 7v9.5"/></svg>',
   werkstatt: '<svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L15.8 4.8a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/><path d="M13.5 7l3.5 3.5"/></svg>',
   sprechen: '<svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A1.5 1.5 0 0 1 4 14.5z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></svg>',
+  grammatik: '<svg viewBox="0 0 24 24"><path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H18v14H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H18v-3"/><path d="M9 8.5h5M9 11.5h3"/></svg>',
   flag: '<svg viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 4.5c4-2 6 2 12 0v8c-6 2-8-2-12 0"/></svg>',
   check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   stamp: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg>',
@@ -59,7 +63,7 @@ function buildNodes(stage, now) {
     groups.push({ key, dow: d.getDay(), date: d, bonus, today: key === tKey, at: nodes.length });
     // done blocks of a day come first, so Pip always stands at the front of what is done (any order counts)
     const isDone = (k) => key <= tKey && !!S.blocks?.[key]?.[k]?.done;
-    const order = ['recall', 'werkstatt', 'sprechen'].sort((a, b) => isDone(b) - isDone(a));
+    const order = [...BLOCKS].sort((a, b) => isDone(b) - isDone(a));
     for (const k of order) {
       const done = isDone(k);
       const state = done ? 'done' : key === tKey ? 'today' : key < tKey ? 'missed' : 'future';
@@ -90,7 +94,7 @@ export function renderHome(root) {
   const nDue = dueCards().length;
   const wn = weekCount(now);
   const nStamps = Object.keys(stamps()).length;
-  const todayDone = ['recall', 'werkstatt', 'sprechen'].filter((k) => block(tKey, k).done).length;
+  const todayDone = BLOCKS.filter((k) => block(tKey, k).done).length;
   const reviewDue = (now.getDay() >= 5 || now.getDay() === 0) && !reviewDone();
   const an = anchors();
 
@@ -110,7 +114,7 @@ export function renderHome(root) {
       </section>
       <div class="today-line">
         <span><b class="ko">오늘</b> ${DAYS[now.getDay()]} ${now.getDate()}.${now.getMonth() + 1}. · ${FOCUS[now.getDay()]}</span>
-        <span class="tl-count">${todayDone}/3</span>
+        <span class="tl-count">${todayDone}/${BLOCKS.length}</span>
       </div>
       ${reviewDue ? '<a class="nudge" href="#/reise">Wochenrückblick ist offen · 2 Minuten ›</a>' : ''}
       ${Object.values(an).some(Boolean) ? '' : '<a class="nudge soft" href="#/anker">Wann machst du welchen Block? Wenn-dann-Pläne festlegen ›</a>'}
@@ -123,13 +127,14 @@ export function renderHome(root) {
     if (!stage || !root.querySelector('#path')) return;
     const { nodes, groups } = buildNodes(stage, now);
     const blocksDone = nodes.filter((n) => !n.bonus && KIND[n.kind] && n.done).length;
+    const blocksAll = nodes.filter((n) => !n.bonus && KIND[n.kind]).length;
     const mon = new Date(stage.start + 'T12:00');
     const fri = new Date(addDays(mon.getTime(), 4));
     const sc = root.querySelector('#stage');
     sc.innerHTML = `
       <div class="sc-eyebrow">${stage.preview ? 'Vorschau · ' : ''}Etappe ${stage.nr} · ${mon.getDate()}.–${fri.getDate()}. ${fri.toLocaleDateString('de-DE', { month: 'long' })}</div>
       <div class="sc-title"><span class="ko">${esc(stage.ko ?? '')}</span><span class="sc-de">${esc(stage.name ?? '')}</span></div>
-      <div class="sc-row"><div class="sc-bar"><span style="width:${Math.round((blocksDone / 15) * 100)}%"></span></div><span class="sc-num">${blocksDone}/15</span>
+      <div class="sc-row"><div class="sc-bar"><span style="width:${Math.round((blocksDone / blocksAll) * 100)}%"></span></div><span class="sc-num">${blocksDone}/${blocksAll}</span>
       <button class="sc-info" aria-label="Was du diese Woche lernst">${ICON.info}</button></div>
       <p class="sc-cando hidden">${esc(stage.cando ?? '')}</p>`;
     sc.querySelector('.sc-info').addEventListener('click', () => sc.querySelector('.sc-cando').classList.toggle('hidden'));
@@ -406,6 +411,7 @@ function openPop(box, stage, nodes, pos, i, info) {
     const sub = {
       recall: info.hasDecks ? (info.nDue ? [rest ? `${rest} fällig` : '', info.nNew ? `${info.nNew} neu` : ''].filter(Boolean).join(' · ') : 'Gerade nichts fällig') : 'Erst anmelden, dann kommen deine Karten',
       werkstatt: stepsFor(new Date(n.day + 'T12:00')).map(([x]) => EXERCISES[x]).join(' · '),
+      grammatik: n.kind === 'grammatik' ? grammatikSub() : '',
       sprechen: n.exam ? 'Rollenspiel ohne Hilfe · bestanden = Stempel' : 'Rollenspiel mit Ji Yeong in der Claude-App',
     }[n.kind];
     if (n.state === 'today') {
@@ -437,7 +443,14 @@ function openPop(box, stage, nodes, pos, i, info) {
 function start(kind, min) {
   if (kind === 'recall') return dueCards().length + newToday().length ? startRecall(min) : toast('Gerade nichts fällig');
   if (kind === 'werkstatt') return startWerkstatt();
+  if (kind === 'grammatik') return startGrammatik();
   location.hash = '#/sprechen';
+}
+
+function grammatikSub() {
+  const fresh = newGrammarToday();
+  const due = dueGrammar().length;
+  return [fresh ? `Neu: ${fresh.front.match(/<b>(.*?)<\/b>/i)?.[1] ?? 'ein Muster'}` : '', due ? `${due} wiederholen` : '', 'eigener Satz'].filter(Boolean).join(' · ');
 }
 
 function syncLine(st) {

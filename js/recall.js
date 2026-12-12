@@ -2,10 +2,10 @@
 // Retrieval before reveal (P1: R28, R55); same scheduler as „Lernen“, so intervals stay in step.
 import { S, save, recordReview, block } from './store.js';
 import { schedule, formatInterval, dayKey, MIN } from './scheduler.js';
-import { dueCards, newToday, isLearning, checkAnswer, HANGUL, plain } from './cards.js';
+import { vocabDue as dueCards, vocabNew as newToday, isLearning, checkAnswer, HANGUL, plain } from './cards.js';
 import { markChanged } from './sync.js';
 import { audioUrl, play, stop } from './audio.js';
-import { esc } from './ui.js';
+import { esc, focusTop } from './ui.js';
 import { todayKey } from './content.js';
 import { mountCheer } from './pip.js';
 
@@ -14,7 +14,8 @@ let waitTimer = null;
 let tick = null;
 
 export function startRecall(minutes) {
-  const queue = [...dueCards(), ...newToday()].map((c) => c.id); // reviews first, then today's new cards from the daily plan
+  // vocabulary only: reviews first, then today's new cards from the daily plan (grammar = own station, grammatik.js)
+  const queue = [...dueCards(), ...newToday()].map((c) => c.id);
   ses = { minutes, start: Date.now(), queue, learning: [], current: null, revealed: false, typed: '', verdict: null, done: 0, ratings: { 1: 0, 2: 0, 3: 0, 4: 0 }, ended: false };
   if (location.hash === '#/abrufen') window.dispatchEvent(new HashChangeEvent('hashchange'));
   else location.hash = '#/abrufen';
@@ -88,6 +89,7 @@ function renderCard(root) {
   const koFront = HANGUL.test(plain(c.front));
   const url = audioUrl(c);
   const prompt = koFront ? 'Was heißt das?' : 'Wie sagst du das auf Koreanisch?';
+  window.scrollTo(0, 0);
   root.innerHTML = `
     ${header()}
     <main class="recall">
@@ -106,7 +108,7 @@ function renderCard(root) {
   root.querySelector('#hear')?.addEventListener('click', () => play(url));
   if (!ses.revealed) {
     const inp = root.querySelector('#typed');
-    setTimeout(() => inp.focus(), 50);
+    setTimeout(() => focusTop(inp), 50);
     const reveal = (typed) => {
       ses.typed = typed;
       ses.verdict = checkAnswer(typed, c.back);

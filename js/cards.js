@@ -165,3 +165,48 @@ export function wordCard(w) {
   save();
   return card;
 }
+
+// ---------- Grammar cards get their own format (Aron 12.12.2026: no typing of translations) ----------
+/** Cards from decks whose name contains „Grammatik“ (same rule as active recall in „Lernen“). */
+export function isGrammar(c) {
+  const name = S.nodes[c?.deckId]?.name ?? '';
+  const home = c?.activeOf ? S.nodes[S.cards[c.activeOf]?.deckId]?.name ?? '' : '';
+  return /grammatik/i.test(name) || /grammatik/i.test(home);
+}
+
+/**
+ * Splits a grammar card into its parts. Korean side: <b>pattern</b><br>example; German side:
+ * <b>meaning</b><br><i>translation</i><br><font>forms</font>. Works whichever side is the front.
+ * Returns null if the card does not follow this layout.
+ */
+export function grammarParts(c) {
+  const ko = HANGUL.test(headWord(c.front)) ? c.front : HANGUL.test(headWord(c.back)) ? c.back : null;
+  if (!ko) return null;
+  const de = ko === c.front ? c.back : c.front;
+  const pattern = headWord(ko);
+  const example = plain(String(ko).replace(/<b>.*?<\/b>/i, ''));
+  const meaning = headWord(de);
+  const translation = plain(String(de).match(/<i>(.*?)<\/i>/i)?.[1] ?? '');
+  const forms = plain(String(de).match(/<font[^>]*>(.*?)<\/font>/i)?.[1] ?? '');
+  if (!pattern || !meaning || !example) return null;
+  return { pattern, example, meaning, translation, forms };
+}
+
+/** All grammar cards of the Korean decks with their parts, for wrong answer options. */
+export function grammarPool() {
+  const decks = koreanDeckIds();
+  const seen = new Set();
+  const out = [];
+  for (const c of Object.values(S.cards)) {
+    if (!decks.has(c.deckId) || c.activeOf || !isGrammar(c)) continue;
+    const g = grammarParts(c);
+    if (!g || seen.has(g.pattern)) continue;
+    seen.add(g.pattern);
+    out.push({ id: c.id, ...g });
+  }
+  return out;
+}
+
+/** Vocabulary only (Abrufen): grammar has its own station since 12.12.2026. */
+export const vocabDue = (now = Date.now()) => dueCards(now).filter((c) => !isGrammar(c));
+export const vocabNew = () => newToday().filter((c) => !isGrammar(c));

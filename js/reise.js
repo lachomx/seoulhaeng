@@ -253,15 +253,16 @@ export function renderAnker(root) {
       <p class="cando">Ein fester Moment mit Ort und Zeit pro Block hilft mehr als nur eine Uhrzeit. Schreib, wann und wo, z. B. „Wenn ich morgens im Bus sitze“.</p>
       <form class="stack" id="af">
         ${f('recall', '1 · Abrufen: Wenn …', 'ich morgens im Bus sitze')}
-        ${f('werkstatt', '2 · Werkstatt: Wenn …', 'ich abends nach dem Essen am Schreibtisch sitze')}
-        ${f('sprechen', '3 · Sprechen: Wenn …', 'ich nach dem Labor nach Hause laufe')}
+        ${f('grammatik', '2 · Grammatik: Wenn …', 'ich mittags meinen Kaffee trinke')}
+        ${f('werkstatt', '3 · Werkstatt: Wenn …', 'ich abends nach dem Essen am Schreibtisch sitze')}
+        ${f('sprechen', '4 · Sprechen: Wenn …', 'ich nach dem Labor nach Hause laufe')}
         <button class="btn primary wide">Speichern</button>
       </form>
       <p class="small">Die Pläne stehen dann auf der Startseite bei jedem Block. Eine Erinnerung zur passenden Zeit kann eine iPhone-Kurzbefehl-Automation übernehmen.</p>
     </main>`;
   root.querySelector('#af').addEventListener('submit', (e) => {
     e.preventDefault();
-    setAnchors(Object.fromEntries(['recall', 'werkstatt', 'sprechen'].map((k) => [k, root.querySelector('#' + k).value.trim()])));
+    setAnchors(Object.fromEntries(['recall', 'grammatik', 'werkstatt', 'sprechen'].map((k) => [k, root.querySelector('#' + k).value.trim()])));
     toast('Gespeichert');
     location.hash = '#/';
   });

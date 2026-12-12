@@ -9,7 +9,7 @@ import { markChanged, markMeta } from './sync.js';
 import { textUrl, play, stop, playSequence } from './audio.js';
 import { canRecord, startRecording } from './recorder.js';
 import { currentStage, stepsFor, EXERCISES, todayKey, today } from './content.js';
-import { esc } from './ui.js';
+import { esc, focusTop } from './ui.js';
 
 const WS_ROW = 'seoul-werkstatt'; // own sentences + mistakes for the Sunday task, synced as one meta row
 
@@ -181,7 +181,7 @@ EX.words = (root, st, idx = 0, done, frame) => {
       </form>
       <div id="fb"></div>`);
     const inp = root.querySelector('#t');
-    setTimeout(() => inp.focus(), 50);
+    setTimeout(() => focusTop(inp), 50);
     root.querySelector('#f').addEventListener('submit', (e) => {
       e.preventDefault();
       if (root.querySelector('#fb').dataset.done) return;
@@ -245,7 +245,7 @@ EX.cloze = (root, st, mode, done, frame) => {
     <div class="dialog">${html}</div>
     <button class="btn primary wide" id="check">Prüfen</button>`);
   wireAudio(root);
-  root.querySelector('.gap-in')?.focus();
+  focusTop(root.querySelector('.gap-in'));
   root.querySelector('#check').addEventListener('click', (e) => {
     const btn = e.currentTarget;
     if (btn.dataset.checked) return done({ score: btn.dataset.score });
