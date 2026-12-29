@@ -1,8 +1,8 @@
 // Block 1 „복습 · Abrufen“: due cards with an answer field. First type (or think) the answer, then reveal, then rate.
 // Retrieval before reveal (P1: R28, R55); same scheduler as „Lernen“, so intervals stay in step.
 import { S, save, recordReview, block } from './store.js';
-import { schedule, formatInterval, dayKey, MIN } from './scheduler.js';
-import { vocabDue as dueCards, vocabNew as newToday, isLearning, checkAnswer, HANGUL, plain } from './cards.js';
+import { schedule, intervalLabel, dayKey, MIN } from './scheduler.js';
+import { vocabDue as dueCards, vocabNew as newToday, isLearning, checkAnswer, HANGUL, plain, side } from './cards.js';
 import { markChanged } from './sync.js';
 import { audioUrl, play, stop } from './audio.js';
 import { esc, focusTop } from './ui.js';
@@ -38,7 +38,7 @@ function nextCard() {
 const nextWaiting = () => ses.learning.map((id) => S.cards[id]).filter(Boolean).sort((a, b) => a.due - b.due)[0] ?? null;
 
 export function renderRecall(root) {
-  clearTimeout(waitTimer);
+  clearInterval(waitTimer);
   clearInterval(tick);
   if (!ses) {
     location.hash = '#/';
@@ -89,12 +89,14 @@ function renderCard(root) {
   const koFront = HANGUL.test(plain(c.front));
   const url = audioUrl(c);
   const prompt = koFront ? 'Was heißt das?' : 'Wie sagst du das auf Koreanisch?';
+  const tag = c.state === 'new' ? 'Neue Karte' : isLearning(c) ? 'Nochmal' : 'Wiederholung';
+  const deck = String(S.nodes[c.origin]?.name ?? S.nodes[c.deckId]?.name ?? '').replace(/^\s*\d+[.\s]*/, '');
   window.scrollTo(0, 0);
   root.innerHTML = `
     ${header()}
     <main class="recall">
-      <p class="hint">${prompt}</p>
-      <div class="card-face ${koFront ? 'ko' : ''}">${c.front}</div>
+      <p class="hint">${tag}${deck ? ` · ${esc(deck)}` : ''} · ${prompt}</p>
+      <div class="card-face vk-side ${koFront ? 'ko' : ''}">${side(c.front)}</div>
       ${koFront && url ? `<button class="icon-btn" id="hear" aria-label="Anhören">▶︎ Anhören</button>` : ''}
       ${ses.revealed ? revealed(c, koFront, url) : `
         <form id="ans" class="answer" autocomplete="off">
@@ -135,15 +137,15 @@ const VERDICT = {
 function revealed(c, koFront, url) {
   const [cls, text] = VERDICT[ses.verdict] ?? VERDICT.empty;
   const s = S.settings;
-  const labels = [1, 2, 3, 4].map((r) => formatInterval(schedule(c, r, s)));
+  const labels = [1, 2, 3, 4].map((r) => intervalLabel(schedule(c, r, s)));
   const suggest = ses.verdict === 'match' ? 3 : ses.verdict === 'close' ? 2 : ses.verdict === 'miss' || ses.verdict === 'empty' ? 1 : 0;
   return `
-    <div class="card-back ${!koFront ? 'ko' : ''}">${c.back}</div>
+    <div class="card-back vk-side ${!koFront ? 'ko' : ''}">${side(c.back)}</div>
     ${!koFront && url ? `<button class="icon-btn" id="again" aria-label="Nochmal anhören">▶︎ Nochmal hören</button>` : ''}
     ${ses.typed ? `<p class="yours ${cls}"><span>Deine Antwort:</span> ${esc(ses.typed)}${text ? ` <em>${text}</em>` : ''}</p>` : ''}
     <div class="rates">
       ${[['Schlecht', 1], ['Geht so', 2], ['Gut', 3], ['Sehr gut', 4]]
-        .map(([l, r]) => `<button class="rate r${r} ${suggest === r ? 'suggest' : ''}" data-rate="${r}"><b>${l}</b><small>${labels[r - 1]}</small></button>`)
+        .map(([l, r]) => `<button class="rate r${r} ${suggest === r ? 'suggest' : ''}" data-rate="${r}"><b>${labels[r - 1]}</b><small>${l}</small></button>`)
         .join('')}
     </div>`;
 }
@@ -175,16 +177,25 @@ function rate(r, root) {
 }
 
 function renderWait(root, w) {
-  const at = new Date(w.due).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
   root.innerHTML = `${header()}
     <main class="recall center">
-      <p class="big">Gerade nichts fällig.</p>
-      <p class="small">Die nächste Karte kommt um ${at}. Es geht dann von selbst weiter.</p>
+      <p class="hint">Nächste Karte in</p>
+      <div class="wait-big" id="cd"></div>
+      <p class="small">Es geht dann von selbst weiter.</p>
       <button class="btn ghost" id="stop">Für heute beenden</button>
     </main>`;
   startTick();
   root.querySelector('#stop').addEventListener('click', () => ((ses.ended = true), renderRecall(root)));
-  waitTimer = setTimeout(() => renderRecall(root), Math.max(1000, w.due - Date.now() + 500));
+  // countdown like in the Claude app; it also ends the wait, so a sleeping phone picks up at once when it wakes
+  const count = () => {
+    const el = document.getElementById('cd');
+    if (!el) return clearInterval(waitTimer);
+    const s = Math.max(0, Math.ceil((w.due - Date.now()) / 1000));
+    el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    if (s <= 0) renderRecall(root);
+  };
+  count();
+  waitTimer = setInterval(count, 1000);
 }
 
 function renderSummary(root) {

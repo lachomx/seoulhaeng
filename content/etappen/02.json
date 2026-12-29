@@ -116,6 +116,268 @@
       "영수증": "Quittung"
     }
   },
+  "werkstatt": [
+    {
+      "title": "In die falsche Richtung",
+      "lines": [
+        {
+          "who": "아론",
+          "ko": "실례합니다. 이 열차 홍대입구역으로 가요?",
+          "de": "Entschuldigung. Fährt dieser Zug zur Station Hongik Univ.?"
+        },
+        {
+          "who": "승객",
+          "ko": "아니요, 반대 방향이에요. 이건 강남 방면 열차예요.",
+          "de": "Nein, das ist die Gegenrichtung. Dieser Zug fährt Richtung Gangnam."
+        },
+        {
+          "who": "아론",
+          "ko": "정말요? 어떡하죠? 제가 반대로 탔네요.",
+          "de": "Wirklich? Was mache ich jetzt? Ich bin falsch herum eingestiegen."
+        },
+        {
+          "who": "승객",
+          "ko": "괜찮아요. 다음 역에서 내려서 건너편 승강장으로 가세요.",
+          "de": "Kein Problem. Steigen Sie an der nächsten Station aus und gehen Sie zum Bahnsteig gegenüber."
+        },
+        {
+          "who": "아론",
+          "ko": "거기에서도 같은 호선을 타면 돼요?",
+          "de": "Nehme ich dort dieselbe Linie?"
+        },
+        {
+          "who": "승객",
+          "ko": "네, 호선은 같아요. 환승은 안 하셔도 돼요.",
+          "de": "Ja, die Linie ist dieselbe. Sie müssen nicht umsteigen."
+        },
+        {
+          "who": "아론",
+          "ko": "감사합니다. 다음부터는 방면을 꼭 확인할게요.",
+          "de": "Danke. Ab jetzt achte ich immer auf die Richtung."
+        },
+        {
+          "who": "아론",
+          "ko": "저기요, 개찰구에서 카드가 안 돼요.",
+          "de": "Entschuldigung, meine Karte funktioniert an der Sperre nicht."
+        },
+        {
+          "who": "직원",
+          "ko": "카드 좀 보여 주세요. 아, 잔액이 부족하네요.",
+          "de": "Zeigen Sie mir bitte die Karte. Ah, das Guthaben reicht nicht."
+        },
+        {
+          "who": "아론",
+          "ko": "그럼 어디에서 충전할 수 있어요?",
+          "de": "Wo kann ich sie dann aufladen?"
+        },
+        {
+          "who": "직원",
+          "ko": "노선도 옆에 있는 기계에서 충전하시면 돼요.",
+          "de": "Am Automaten neben dem Netzplan."
+        }
+      ],
+      "aufgabe": "Du bist falsch gefahren oder deine Karte geht nicht. Erklär das Problem in einem Satz."
+    },
+    {
+      "title": "Die Tasche im Taxi",
+      "lines": [
+        {
+          "who": "직원",
+          "ko": "네, 택시 분실물 센터입니다.",
+          "de": "Guten Tag, Taxi-Fundbüro."
+        },
+        {
+          "who": "아론",
+          "ko": "안녕하세요. 제가 택시에 가방을 두고 내렸어요.",
+          "de": "Guten Tag. Ich habe meine Tasche im Taxi liegen lassen."
+        },
+        {
+          "who": "직원",
+          "ko": "언제, 어디에서 내리셨어요?",
+          "de": "Wann und wo sind Sie ausgestiegen?"
+        },
+        {
+          "who": "아론",
+          "ko": "삼십 분 전에 연남동에서 내렸어요. 큰 교차로 근처였어요.",
+          "de": "Vor dreißig Minuten in Yeonnam-dong. Es war in der Nähe der großen Kreuzung."
+        },
+        {
+          "who": "직원",
+          "ko": "혹시 영수증 가지고 계세요?",
+          "de": "Haben Sie zufällig die Quittung?"
+        },
+        {
+          "who": "아론",
+          "ko": "네, 있어요. 영수증에 차 번호가 있네요.",
+          "de": "Ja, habe ich. Auf der Quittung steht das Kennzeichen."
+        },
+        {
+          "who": "직원",
+          "ko": "잘됐네요. 가방은 어떻게 생겼어요?",
+          "de": "Sehr gut. Wie sieht die Tasche aus?"
+        },
+        {
+          "who": "아론",
+          "ko": "작은 회색 가방이에요. 안에 책하고 안경이 있어요.",
+          "de": "Es ist eine kleine graue Tasche. Darin sind ein Buch und eine Brille."
+        },
+        {
+          "who": "직원",
+          "ko": "기사님한테 전화해 볼게요. 네, 트렁크에 있대요.",
+          "de": "Ich rufe den Fahrer an. Ja, er sagt, sie ist im Kofferraum."
+        },
+        {
+          "who": "아론",
+          "ko": "정말 다행이에요! 어디에서 받을 수 있어요?",
+          "de": "Was für ein Glück! Wo kann ich sie abholen?"
+        },
+        {
+          "who": "직원",
+          "ko": "한 시간 후에 내리신 곳으로 다시 가신대요.",
+          "de": "Er fährt in einer Stunde noch einmal dorthin, wo Sie ausgestiegen sind."
+        },
+        {
+          "who": "아론",
+          "ko": "감사합니다. 건너편 편의점 앞에서 기다릴게요.",
+          "de": "Danke. Ich warte vor dem Convenience Store gegenüber."
+        }
+      ],
+      "aufgabe": "Du hast etwas im Taxi vergessen. Schreib, was es ist und wo du ausgestiegen bist."
+    },
+    {
+      "title": "Zu spät zum Treffen",
+      "lines": [
+        {
+          "who": "아론",
+          "ko": "지영 씨, 미안해요. 저 좀 늦을 것 같아요.",
+          "de": "Ji Yeong, tut mir leid. Ich komme wohl etwas später."
+        },
+        {
+          "who": "지영",
+          "ko": "괜찮아요. 지금 어디예요?",
+          "de": "Macht nichts. Wo bist du gerade?"
+        },
+        {
+          "who": "아론",
+          "ko": "아직 시청역이에요. 출퇴근 시간이라서 너무 붐벼요.",
+          "de": "Noch an der Station City Hall. Es ist Berufsverkehr und furchtbar voll."
+        },
+        {
+          "who": "지영",
+          "ko": "아, 그 시간에는 진짜 힘들죠. 열차는 탔어요?",
+          "de": "Ah, um die Zeit ist es echt anstrengend. Sitzt du schon im Zug?"
+        },
+        {
+          "who": "아론",
+          "ko": "아니요, 사람이 너무 많아서 두 번이나 못 탔어요. 택시가 더 빠를까요?",
+          "de": "Nein, es waren so viele Leute, dass ich zweimal nicht einsteigen konnte. Ob ein Taxi schneller ist?"
+        },
+        {
+          "who": "지영",
+          "ko": "아니요, 지금은 길도 많이 막혀요. 그냥 지하철을 타세요.",
+          "de": "Nein, jetzt sind auch die Straßen verstopft. Nimm einfach die U-Bahn."
+        },
+        {
+          "who": "아론",
+          "ko": "알겠어요. 이십 분쯤 걸릴 것 같아요.",
+          "de": "Okay. Es dauert wohl etwa zwanzig Minuten."
+        },
+        {
+          "who": "지영",
+          "ko": "그럼 역 건너편 카페에서 기다릴게요. 밖은 너무 추워요.",
+          "de": "Dann warte ich im Café gegenüber der Station. Draußen ist es zu kalt."
+        },
+        {
+          "who": "아론",
+          "ko": "좋아요. 몇 번 출구로 나가면 돼요?",
+          "de": "Gut. Welchen Ausgang muss ich nehmen?"
+        },
+        {
+          "who": "지영",
+          "ko": "구 번 출구요. 나와서 조금만 직진하면 보여요.",
+          "de": "Ausgang neun. Wenn du rauskommst und ein kleines Stück geradeaus gehst, siehst du es."
+        },
+        {
+          "who": "아론",
+          "ko": "네, 금방 갈게요. 커피는 제가 살게요!",
+          "de": "Ja, ich komme gleich. Der Kaffee geht auf mich!"
+        }
+      ],
+      "aufgabe": "Du kommst zu spät. Entschuldige dich bei Ji Yeong und nenn den Grund.",
+      "woerter": [
+        "직진하다",
+        "환승하다",
+        "승강장",
+        "출퇴근 시간",
+        "붐비다",
+        "건너편"
+      ]
+    },
+    {
+      "title": "Unterwegs in Seoul",
+      "lines": [
+        {
+          "who": "지영",
+          "ko": "아론 씨, 이제 서울 지하철이 좀 익숙해졌어요?",
+          "de": "Aron, hast du dich inzwischen an die U-Bahn in Seoul gewöhnt?"
+        },
+        {
+          "who": "아론",
+          "ko": "네, 처음에는 노선도가 너무 복잡했는데 이제 괜찮아요.",
+          "de": "Ja, am Anfang war der Netzplan sehr kompliziert, aber jetzt geht es."
+        },
+        {
+          "who": "지영",
+          "ko": "제일 힘든 게 뭐였어요?",
+          "de": "Was war am schwierigsten?"
+        },
+        {
+          "who": "아론",
+          "ko": "반대 방면 열차를 탄 적이 있어요. 그때 정말 당황했어요.",
+          "de": "Ich bin einmal in den Zug in die Gegenrichtung gestiegen. Da war ich echt durcheinander."
+        },
+        {
+          "who": "지영",
+          "ko": "맞아요, 저도 가끔 그래요. 택시도 타 봤어요?",
+          "de": "Stimmt, das passiert mir auch manchmal. Bist du auch schon Taxi gefahren?"
+        },
+        {
+          "who": "아론",
+          "ko": "네, 기사님이 친절하셨어요. 한국말로 이야기도 많이 했어요.",
+          "de": "Ja, der Fahrer war nett. Wir haben uns auch viel auf Koreanisch unterhalten."
+        },
+        {
+          "who": "지영",
+          "ko": "우와, 무슨 이야기를 했어요?",
+          "de": "Wow, worüber habt ihr geredet?"
+        },
+        {
+          "who": "아론",
+          "ko": "왜 한국에 왔냐고 물어보셔서 여자친구 이야기를 했어요.",
+          "de": "Er hat gefragt, warum ich in Korea bin, also habe ich von meiner Freundin erzählt."
+        },
+        {
+          "who": "지영",
+          "ko": "재미있었겠네요. 그런데 노약자석에는 앉으면 안 돼요. 알죠?",
+          "de": "Das war bestimmt lustig. Aber auf die Plätze für Ältere darf man sich nicht setzen, das weißt du, oder?"
+        },
+        {
+          "who": "아론",
+          "ko": "그럼요. 빈자리가 있어도 안 앉아요.",
+          "de": "Klar. Auch wenn dort ein Platz frei ist, setze ich mich nicht hin."
+        }
+      ],
+      "aufgabe": "Erzähl Ji Yeong von einer Fahrt, die lustig, schwierig oder peinlich war.",
+      "woerter": [
+        "기사님",
+        "기본요금",
+        "노선도",
+        "방면",
+        "빈자리",
+        "노약자석"
+      ]
+    }
+  ],
   "words": [
     [
       {
@@ -343,6 +605,44 @@
       "sagt dem Taxi das Ziel",
       "sagt, wo es halten soll",
       "fragt nach Zahlung oder Quittung"
+    ],
+    "varianten": [
+      {
+        "titel": "In die falsche Richtung",
+        "ji": "erst Fahrgast in der U-Bahn in Seoul, danach Angestellter an der Sperre",
+        "situation": "Aron sitzt in der U-Bahn und merkt, dass er in die falsche Richtung fährt. Er fragt einen Fahrgast, wie er zurück nach Hongdae kommt. An der Sperre funktioniert dann seine Verkehrskarte nicht, und er bittet einen Angestellten um Hilfe.",
+        "check": [
+          "sagt, dass er in die falsche Richtung gefahren ist",
+          "fragt, wo er aussteigen oder umsteigen muss",
+          "fragt nach, um den Weg sicher zu verstehen",
+          "erklärt das Problem mit der Karte",
+          "fragt, was er jetzt tun soll"
+        ]
+      },
+      {
+        "titel": "Tasche im Taxi vergessen",
+        "ji": "Mitarbeiterin der Taxizentrale am Telefon",
+        "situation": "Aron hat seine Tasche im Taxi vergessen und ruft die Taxizentrale an. Er sagt, wann und wo er ein- und ausgestiegen ist, beschreibt die Tasche und nutzt die Angaben auf der Quittung. Am Ende macht er aus, wie er sie zurückbekommt.",
+        "check": [
+          "sagt, was er im Taxi vergessen hat",
+          "sagt, wo er ein- oder ausgestiegen ist",
+          "sagt, wann das war",
+          "beschreibt die Tasche oder ihren Inhalt",
+          "vereinbart, wo oder wann er sie zurückbekommt"
+        ]
+      },
+      {
+        "titel": "Zu spät zum Treffen",
+        "ji": "du selbst, Ji Yeong: Du wartest in Hongdae auf Aron und telefonierst mit ihm",
+        "situation": "Aron ist mit Ji Yeong in Hongdae verabredet und kommt zu spät, weil im Berufsverkehr alles voll ist. Er ruft sie an, erklärt, wo er gerade ist, und fragt, ob U-Bahn oder Taxi schneller ist. Zusammen finden sie einen neuen Treffpunkt.",
+        "check": [
+          "entschuldigt sich und sagt, dass er zu spät kommt",
+          "erklärt den Grund",
+          "sagt, wo er gerade ist",
+          "fragt nach dem schnelleren Weg oder vergleicht zwei Wege",
+          "vereinbart einen neuen Treffpunkt oder eine neue Uhrzeit"
+        ]
+      }
     ]
   },
   "postcard": {

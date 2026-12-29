@@ -58,6 +58,18 @@ export const planKey = (html) => decode(String(html ?? '').replace(/<[^>]*>/g, '
 
 export const HANGUL = /[ᄀ-ᇿ㄰-㆏가-힯]/;
 
+const escText = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+/**
+ * A card side as clean lines (same as the Claude app): one <div> per line, only bold and italics kept, everything else escaped.
+ * The first line (head word) is shown big, the example below it smaller (.vk-side in flagge.css).
+ */
+export function side(html) {
+  const lines = String(html ?? '').split(/<br\s*\/?>|<\/div>|<\/p>|\n/i);
+  const fmt = (l) => escText(decode(l.replace(/<(b|strong)>/gi, '\u0001').replace(/<\/(b|strong)>/gi, '\u0002').replace(/<(i|em)>/gi, '\u0003').replace(/<\/(i|em)>/gi, '\u0004').replace(/<[^>]*>/g, '')))
+    .replace(/\u0001/g, '<b>').replace(/\u0002/g, '</b>').replace(/\u0003/g, '<i>').replace(/\u0004/g, '</i>');
+  return lines.map(fmt).filter((l) => l.replace(/<\/?[bi]>/g, '').trim()).map((l) => `<div>${l}</div>`).join('');
+}
+
 /** Normalise an answer for comparison: lower case, no punctuation, no brackets content, no spaces. */
 const norm = (s) =>
   plain(s)

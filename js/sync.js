@@ -165,9 +165,10 @@ function apply(row) {
 async function push(c) {
   const rows = [];
   const ids = Object.keys(S.sync.dirty);
+  const sent = {}; // change time of each card as uploaded: a card rated again during the upload stays marked (29.12.2026)
   for (const id of ids) {
     const card = S.cards[id];
-    if (card) rows.push({ kind: 'card', id, data: card, deleted: false, updated_at: card.updatedAt });
+    if (card) rows.push({ kind: 'card', id, data: { ...card }, deleted: false, updated_at: (sent[id] = card.updatedAt) });
   }
   const nodeIds = Object.keys(S.sync.dirtyNodes ?? {});
   for (const id of nodeIds) {
@@ -184,7 +185,7 @@ async function push(c) {
   if (!rows.length) return;
   const { error } = await c.from('items').upsert(rows.map((r) => ({ ...r, user_id: user.id })), { onConflict: 'user_id,kind,id' });
   if (error) throw error;
-  for (const id of ids) delete S.sync.dirty[id];
+  for (const id of ids) if (!S.cards[id] || S.cards[id].updatedAt === sent[id]) delete S.sync.dirty[id];
   for (const id of nodeIds) delete S.sync.dirtyNodes[id];
   for (const id of metaIds) delete S.sync.dirtyMeta[id];
   if (metaIds.includes(BLOCKS_ROW)) S.sync.blocksSent = JSON.stringify(recentBlocks());

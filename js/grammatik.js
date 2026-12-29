@@ -6,7 +6,7 @@
 // Explanations and exercises come from content/grammatik.json (filled later from Aron's textbook);
 // without an entry the card's meaning, forms and example are shown.
 import { S, save, recordReview, block } from './store.js';
-import { schedule, formatInterval, dayKey } from './scheduler.js';
+import { schedule, intervalLabel, dayKey } from './scheduler.js';
 import { isGrammar, grammarParts, grammarPool, koreanDeckIds, newToday, plain, checkAnswer } from './cards.js';
 import { markChanged, markMeta } from './sync.js';
 import { audioUrl, play, stop, textUrl } from './audio.js';
@@ -285,7 +285,7 @@ function review(root) {
       ${options.map((o, i) => `<button class="gram-opt ${answered ? (o === right ? 'right' : o === picked ? 'wrong' : 'dim') : ''}" data-o="${i}" ${answered ? 'disabled' : ''}>${esc(o)}</button>`).join('')}
     </div>
     ${answered ? '' : `<button class="btn ghost" id="dunno">Weiß ich nicht</button>`}`;
-  const labels = [1, 2, 3, 4].map((r) => formatInterval(schedule(c, r, S.settings)));
+  const labels = [1, 2, 3, 4].map((r) => intervalLabel(schedule(c, r, S.settings)));
   const suggest = kind === 'none' ? 0 : ok ? 3 : 1;
   const sol = answered ? `
     <p class="yours ${kind === 'none' ? '' : ok ? 'ok' : 'off'}">${kind === 'none' ? '' : ok ? '<em>Richtig.</em>' : '<em>Nicht ganz. So ist es:</em>'}</p>
@@ -299,7 +299,7 @@ function review(root) {
     ${url ? `<button class="icon-btn" id="again">▶︎ Satz hören</button>` : ''}
     <div class="rates">
       ${[['Schlecht', 1], ['Geht so', 2], ['Gut', 3], ['Sehr gut', 4]]
-        .map(([l, r]) => `<button class="rate r${r} ${suggest === r ? 'suggest' : ''}" data-rate="${r}"><b>${l}</b><small>${labels[r - 1]}</small></button>`)
+        .map(([l, r]) => `<button class="rate r${r} ${suggest === r ? 'suggest' : ''}" data-rate="${r}"><b>${labels[r - 1]}</b><small>${l}</small></button>`)
         .join('')}
     </div>` : '';
   root.innerHTML = `${header(`${ses.idx + 1}/${ses.due.length}`)}

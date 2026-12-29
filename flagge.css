@@ -1,0 +1,55 @@
+/* Flag look of the private Claude app (claude-app/src/extra.css), taken over 29.12.2026 so both apps look the same.
+   Only the part that styles shared pages; the Claude-only parts (chat, Hören, Major's chat) stay in extra.css.
+   Change a rule here → change it there too. app.css stays the base for both. */
+:root { color-scheme: light; --ko-blue: #0047a0; --ko-blue-deep: #00337a; --ko-red: #cd2e3a; --ko-yellow: #f6c445; }
+[hidden] { display: none !important; }
+
+/* Taegukgi background: calm wash in blue, white and red with the flag's taegeuk and trigrams */
+:root { background: #fff !important; } body { background: transparent !important; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background: linear-gradient(170deg, #eef3ff 0%, #ffffff 40%, #fff8f3 100%);
+}
+.deco { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.deco .trig { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .13; }
+.deco .tg { position: absolute; left: 50%; top: 50%; }
+.tg-main { width: min(118vw, 560px); margin: calc(min(118vw, 560px) / -2) 0 0 calc(min(118vw, 560px) / -2); opacity: .07; }
+.tg-ring { width: min(150vw, 720px); margin: calc(min(150vw, 720px) / -2) 0 0 calc(min(150vw, 720px) / -2); opacity: .35; }
+#app { position: relative; z-index: 0; background: transparent; }
+.topbar, .bar { background: rgba(255, 255, 255, .62) !important; }
+.bar .back { color: var(--ink); }
+.dl-txt { background: rgba(255, 255, 255, .9); box-shadow: var(--shadow-sm); }
+.day-label.now .dl-txt { background: var(--ko-blue); }
+
+/* stage card, fields and bars in the flag's colours */
+.stage-card { background: linear-gradient(150deg, var(--ko-blue) 0%, var(--ko-blue-deep) 100%) !important; position: relative; overflow: hidden; }
+.stage-card::after {
+  content: ""; position: absolute; right: -34px; top: -34px; width: 130px; height: 130px; opacity: .22; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-52 -52 104 104'%3E%3Cg transform='rotate(-33.7)'%3E%3Cpath d='M-50 0A50 50 0 0 1 50 0A25 25 0 0 1 0 0A25 25 0 0 0 -50 0Z' fill='%23ffffff'/%3E%3Cpath d='M-50 0A25 25 0 0 1 0 0A25 25 0 0 0 50 0A50 50 0 0 1 -50 0Z' fill='%23f6c445'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+.stage-card > * { position: relative; z-index: 1; }
+.sc-bar span { background: var(--ko-yellow) !important; }
+.go-chip { background: var(--ko-yellow); font-size: 13px; white-space: nowrap; }
+.node.done { background: var(--ko-blue); border-color: var(--ko-blue); }
+.node.today { border-color: var(--ko-blue); color: var(--ko-blue); }
+.node.next { background: var(--ko-red); border-color: var(--ko-red); color: #fff; box-shadow: 0 0 0 6px rgba(205, 46, 58, .16), var(--shadow); }
+.panel, .card-face, .card-back, .gram-box, .word-card, .rate, .gram-opt, .dl, .stat { background-color: rgba(255, 255, 255, .92); }
+.progress span { background: var(--ko-blue); }
+.btn.primary { background: var(--ink); }
+
+/* cards from „Lernen“: head word big, example sentence smaller */
+.card-face.vk-side, .card-back.vk-side { font-size: 17px; line-height: 1.45; }
+.vk-side.ko { font-size: 17px; }
+.vk-side div:first-child { font-size: 24px; font-weight: 600; margin-bottom: 6px; }
+.vk-side.ko div:first-child { font-size: 27px; }
+.vk-side div + div { color: var(--muted, #555); }
+.wait-big { font-family: var(--round); font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* taps and keyboard */
+#toast { white-space: normal; width: max-content; max-width: min(88vw, 420px); text-align: center; border-radius: 22px; pointer-events: none; } /* faded out it still lay over the rating buttons and swallowed taps */
+button, .btn, a { touch-action: manipulation; } /* quick taps in a row are taps, not a double-tap zoom */
+.node:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.gram-opt:focus-visible, .btn:focus-visible, .rate:focus-visible, .tab:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.panel h2, .ws > h2:not(:first-child) { font-size: 22px; }
+.ws > h2:not(:first-child) { margin-top: 10px; }
+.path-note { display: grid; gap: 12px; justify-items: center; text-align: center; padding: 60px 20px; color: var(--muted); font-size: 16px; line-height: 1.45; }

@@ -1,5 +1,8 @@
-// Copied unchanged from „Lernen“ (Karteikarten-App/app/js/scheduler.js, 11.12.2026) so both apps rate cards the same way.
-// If the scheduler in „Lernen“ changes, copy it here again.
+// Copied from „Lernen“ (Karteikarten-App/app/js/scheduler.js, 11.12.2026). Two differences since 29.12.2026 (Aron: the gaps
+// never got longer than 1 day), the same as in the private Claude app:
+//   1. „Gut“ climbs one level every time, also on the first level („Lernen“ needs „Gut“ twice there, so „1 Tag“ showed again and again).
+//   2. intervalLabel() writes the gap in full („2 Tage“, „1 Mon.“) for the rating buttons.
+// If the scheduler in „Lernen“ changes, copy it again and keep these two.
 // Spaced Repetition mit festen Stufen: Lernschritte in Minuten, danach Intervall-Stufen in Tagen.
 // Bewertungen: 1 = Schlecht, 2 = Geht so, 3 = Gut, 4 = Sehr gut
 
@@ -69,8 +72,7 @@ function relearn(c, level, mins, now) {
  * - Nach „Gut“ (15 Min): Schlecht 1 Min · Geht so 15 Min · Gut 1. Stufe · Sehr gut 2. Stufe
  * - Gelernte Karte auf Stufe k:
  *     Schlecht 1 Min (zurück auf Stufe 1) · Geht so 15 Min (eine Stufe runter)
- *     Gut: auf der 1. Stufe erst beim zweiten „Gut“ in Folge eine Stufe höher, ab der 2. Stufe sofort
- *     Sehr gut: immer eine Stufe über „Gut“
+ *     Gut: jedes Mal eine Stufe höher · Sehr gut: zwei Stufen höher
  * Liefert die neuen Planungsfelder (verändert die Karte nicht).
  */
 export function schedule(card, rating, s, now = Date.now()) {
@@ -112,11 +114,18 @@ function rate(card, rating, s, now) {
   }
   if (rating === 2) return relearn(c, c.state === 'review' ? k - 1 : k, goodMin, now);
   if (c.state === 'relearning') return toReview(c, rating === 3 ? k : k + 1, s, now);
-  // Auf der ersten Stufe braucht „Gut“ zwei Anläufe, danach steigt die Karte sofort
-  const climbs = k > 0 || (c.goods ?? 0) >= 1;
-  const goodLevel = climbs ? k + 1 : k;
-  if (rating === 3) return toReview(c, goodLevel, s, now, goodLevel === k ? (c.goods ?? 0) + 1 : 0);
-  return toReview(c, goodLevel + 1, s, now);
+  return toReview(c, rating === 3 ? k + 1 : k + 2, s, now);
+}
+
+/** Gap in full for the rating buttons: 1 Min, 15 Min, 1 Tag, 4 Tage, 2 Mon., 1 J. */
+export function intervalLabel(plan, now = Date.now()) {
+  if (plan.state !== 'review') {
+    const mins = Math.max(1, Math.round((plan.due - now) / MIN));
+    return mins < 60 ? `${mins} Min` : `${Math.round(mins / 60)} Std`;
+  }
+  const d = plan.ivl;
+  const fmt = (n) => String(Math.round(n * 10) / 10).replace('.', ',');
+  return d === 1 ? '1 Tag' : d < 30 ? `${d} Tage` : d < 365 ? `${fmt(d / 30)} Mon.` : `${fmt(d / 365)} J.`;
 }
 
 /** Kurztext wie bei Noji: 1Min, 8Min, 3Std, 4Tg, 2,5Mo, 1J */

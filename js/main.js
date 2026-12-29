@@ -1,7 +1,7 @@
 // 서울행 – entry point and router.
 import { load, S, isTest, resetTo } from './store.js';
 import { initSync, onStatus, signIn, signOut, getStatus } from './sync.js';
-import { renderHome } from './home.js';
+import { renderHome, refreshHome } from './home.js';
 import { renderRecall } from './recall.js';
 import { renderGrammatik } from './grammatik.js';
 import { renderWerkstatt } from './werkstatt.js';
@@ -76,15 +76,18 @@ function renderAccount() {
   await load();
   if (isTest && !Object.keys(S.cards).length) resetTo(testState());
   window.addEventListener('hashchange', route);
-  onStatus(() => {
+  // keep the home page fresh without redrawing it for nothing; never redraw a running exercise
+  let who = getStatus().email;
+  const fresh = () => {
     const r = location.hash.replace(/^#/, '') || '/';
-    if (r === '/' ) route(); // keep the home page counts fresh; never redraw a running exercise
-  });
-  await initSync(() => {
-    const r = location.hash.replace(/^#/, '') || '/';
-    if (r === '/') route();
-  });
+    const now = getStatus().email;
+    if (r === '/') refreshHome(root);
+    else if (r === '/konto' && now !== who) route(); // signed in or out meanwhile: show the right side of the account page
+    who = now;
+  };
+  onStatus(fresh);
   route();
+  await initSync(fresh);
 })();
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:' && !isTest) navigator.serviceWorker.register('sw.js').catch(() => {});

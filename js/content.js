@@ -17,8 +17,11 @@ export const todayKey = () => dayKey(today().getTime());
 let index = null;
 const cache = {};
 export async function loadIndex() {
-  if (!index) index = await fetch('content/index.json').then((r) => r.json()).catch(() => ({ etappen: [] }));
-  return index;
+  if (index) return index;
+  // a failed load is not kept: the next call tries again (before 29.12.2026 an empty list stayed for the whole session)
+  const got = await fetch('content/index.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (got) index = got;
+  return got ?? { etappen: [] };
 }
 
 export async function loadStage(nr) {

@@ -1,5 +1,5 @@
 // Start page „오늘“ as a path: every block of the stage week (Mon–Fri × Abrufen, Werkstatt, Sprechen) is one field,
-// the Friday stage test ends at the station with the stamp. Pip (3D) stands on the last field reached and hops
+// the Friday stage test ends at the station with the stamp. Major (3D, js/pip.js) stands on the last field reached and hops
 // one field further for every finished block (P10: R61–R63 for the day plan; the path itself is design, not evidence).
 import { S, block, isTest } from './store.js';
 import { dayKey, addDays } from './scheduler.js';
@@ -51,6 +51,10 @@ const writePip = (v) => { try { localStorage.setItem(PIP_KEY, JSON.stringify(v))
 
 let pip = null; // live Pip of the home page
 let pipEl = null;
+let drawn = 0; // number of the current drawing; a hop that belongs to an older drawing stops
+let shown = null; // what the path shows now ({ all, pipIdx }); equal text = nothing new to draw
+let lastPos = null; // field Major stood on at the last drawing of this visit: he hops only when it moved on since then
+try { history.scrollRestoration = 'manual'; } catch {} // the path sets its own position
 
 /** Fields of the stage week in path order. */
 function buildNodes(stage, now) {
@@ -67,25 +71,60 @@ function buildNodes(stage, now) {
     for (const k of order) {
       const done = isDone(k);
       const state = done ? 'done' : key === tKey ? 'today' : key < tKey ? 'missed' : 'future';
-      nodes.push({ kind: k, day: key, dow: d.getDay(), done, state, bonus, exam: !bonus && k === 'sprechen' && d.getDay() === 5 });
+      nodes.push({ kind: k, day: key, dow: d.getDay(), done, state, bonus, exam: bonus !== true && k === 'sprechen' && d.getDay() === 5 });
     }
   };
   // today before the stage week (preview): today's three fields come first
   if (tKey < stage.start) dayNodes(now, true);
   for (let i = 0; i < 5; i++) dayNodes(new Date(addDays(mon.getTime(), i)), false);
   nodes.push({ kind: 'station', day: dayKey(addDays(mon.getTime(), 4)), done: !!stamps()[stage.nr] });
-  // weekend: only shown when it is today or something was done there
-  for (let i = 5; i < 7; i++) {
+  // after Friday: a day is shown when it is today or something was done there. Weekend = voluntary (small fields);
+  // weekdays after the stage week = repeat days with full fields (29.12.2026: before, a week without a new stage had no field
+  // for today at all, so nothing could be started).
+  for (let i = 5; i < 400; i++) {
     const d = new Date(addDays(mon.getTime(), i));
     const key = dayKey(d.getTime());
-    if (key === tKey || (key < tKey && Object.values(S.blocks?.[key] ?? {}).some((b) => b.done))) dayNodes(d, true);
+    if (key > tKey) break;
+    const weekend = d.getDay() === 0 || d.getDay() === 6;
+    if (key === tKey || Object.values(S.blocks?.[key] ?? {}).some((b) => b.done)) dayNodes(d, weekend ? true : 'repeat');
   }
   return { nodes, groups };
 }
 
-export function renderHome(root) {
+/** Everything the home page shows, as text: used to redraw only when something really changed. */
+function homeState(stage, now) {
+  const { nodes, groups } = buildNodes(stage, now);
+  const pipIdx = nodes.reduce((m, n, i) => (n.done ? i : m), 0);
+  const st = getStatus();
+  const all = JSON.stringify([stage.nr, nodes.map((n) => [n.kind, n.day, n.done, n.state]), dueCards().length, newToday().length, koreanDeckIds().size > 0,
+    todayKey(), Object.keys(stamps()).length, weekCount(now), reviewDone(), anchors(), st.state === 'signedOut']);
+  return { nodes, groups, pipIdx, all };
+}
+
+/**
+ * New data or a new sync state while the path is open (29.12.2026, like the Claude app): redraw only if something changed,
+ * and keep the scroll position unless Major stands elsewhere now. Before, every sync state („gleicht ab“, „abgeglichen“)
+ * drew the page again, which made it jump and started Major's walk a second time.
+ */
+export async function refreshHome(root) {
+  if (!shown || !root.querySelector('#pip')) return renderHome(root);
+  const now = today();
+  const stage = await currentStage(now).catch(() => null);
+  if (!stage || !root.querySelector('#pip')) return;
+  const next = homeState(stage, now);
+  if (next.all !== shown.all) return renderHome(root, next.pipIdx === shown.pipIdx ? scrollY : null);
+  const foot = root.querySelector('.foot');
+  if (foot && !isTest) {
+    foot.innerHTML = syncLine(getStatus());
+    foot.querySelector('#sync')?.addEventListener('click', () => syncNow());
+  }
+}
+
+export function renderHome(root, keepY = null) {
+  const run = ++drawn;
   pip?.destroy();
   pip = null;
+  shown = null;
   const now = today();
   const tKey = todayKey();
   const st = getStatus();
@@ -113,7 +152,7 @@ export function renderHome(root) {
         <div class="sc-title">&nbsp;</div>
       </section>
       <div class="today-line">
-        <span><b class="ko">오늘</b> ${DAYS[now.getDay()]} ${now.getDate()}.${now.getMonth() + 1}. · ${FOCUS[now.getDay()]}</span>
+        <span><b class="ko">오늘</b> ${DAYS[now.getDay()]} ${now.getDate()}.${now.getMonth() + 1}. · <span id="focus">${FOCUS[now.getDay()]}</span></span>
         <span class="tl-count">${todayDone}/${BLOCKS.length}</span>
       </div>
       ${reviewDue ? '<a class="nudge" href="#/reise">Wochenrückblick ist offen · 2 Minuten ›</a>' : ''}
@@ -123,23 +162,33 @@ export function renderHome(root) {
     </main>`;
   root.querySelector('#sync')?.addEventListener('click', () => syncNow());
 
+  const failed = () => {
+    const box = root.querySelector('#path');
+    if (run !== drawn || !box) return;
+    box.innerHTML = `<div class="path-note"><p>Die Etappe konnte nicht geladen werden. Prüf die Verbindung und versuch es noch einmal.</p><button class="btn ghost" id="retry">Noch einmal versuchen</button></div>`;
+    box.querySelector('#retry').addEventListener('click', () => renderHome(root));
+  };
   currentStage(now).then((stage) => {
-    if (!stage || !root.querySelector('#path')) return;
-    const { nodes, groups } = buildNodes(stage, now);
+    if (run !== drawn || !root.querySelector('#path')) return;
+    if (!stage) return failed();
+    const { nodes, groups, pipIdx, all } = homeState(stage, now);
+    shown = { all, pipIdx };
     const blocksDone = nodes.filter((n) => !n.bonus && KIND[n.kind] && n.done).length;
     const blocksAll = nodes.filter((n) => !n.bonus && KIND[n.kind]).length;
     const mon = new Date(stage.start + 'T12:00');
     const fri = new Date(addDays(mon.getTime(), 4));
+    const after = tKey > dayKey(fri.getTime()); // the stage week is over and the next stage has not started
+    if (after && now.getDay() >= 1 && now.getDay() <= 5) root.querySelector('#focus').textContent = now.getDay() === 5 ? 'Etappenprüfung wiederholen' : 'Wiederholen, bis die nächste Etappe da ist';
     const sc = root.querySelector('#stage');
     sc.innerHTML = `
-      <div class="sc-eyebrow">${stage.preview ? 'Vorschau · ' : ''}Etappe ${stage.nr} · ${mon.getDate()}.–${fri.getDate()}. ${fri.toLocaleDateString('de-DE', { month: 'long' })}</div>
+      <div class="sc-eyebrow">${stage.preview ? 'Vorschau · ' : ''}Etappe ${stage.nr} · ${after ? 'Wiederholung' : `${mon.getDate()}.–${fri.getDate()}. ${fri.toLocaleDateString('de-DE', { month: 'long' })}`}</div>
       <div class="sc-title"><span class="ko">${esc(stage.ko ?? '')}</span><span class="sc-de">${esc(stage.name ?? '')}</span></div>
       <div class="sc-row"><div class="sc-bar"><span style="width:${Math.round((blocksDone / blocksAll) * 100)}%"></span></div><span class="sc-num">${blocksDone}/${blocksAll}</span>
       <button class="sc-info" aria-label="Was du diese Woche lernst">${ICON.info}</button></div>
       <p class="sc-cando hidden">${esc(stage.cando ?? '')}</p>`;
     sc.querySelector('.sc-info').addEventListener('click', () => sc.querySelector('.sc-cando').classList.toggle('hidden'));
-    drawPath(root, stage, nodes, groups, { hasDecks, nDue: nDue + nNew, nNew, an });
-  });
+    drawPath(root, stage, nodes, groups, { hasDecks, nDue: nDue + nNew, nNew, an }, run, keepY);
+  }).catch((e) => (console.error(e), failed()));
 }
 
 function ring(n, goal) {
@@ -151,7 +200,7 @@ function ring(n, goal) {
 // ---------------- Path ----------------
 const SIZE = { start: 46, station: 92, block: 66, bonus: 54 };
 
-function drawPath(root, stage, nodes, groups, info) {
+function drawPath(root, stage, nodes, groups, info, run, keepY) {
   const box = root.querySelector('#path');
   const W = box.clientWidth || 360;
   const cx = W / 2;
@@ -166,7 +215,7 @@ function drawPath(root, stage, nodes, groups, info) {
       y += 76;
       labels.push({ g, y: y - 142 }); // above Pip's head when he stands on the first field of the day
     }
-    const size = n.kind === 'start' ? SIZE.start : n.kind === 'station' ? SIZE.station : n.bonus ? SIZE.bonus : SIZE.block;
+    const size = n.kind === 'start' ? SIZE.start : n.kind === 'station' ? SIZE.station : n.bonus === true ? SIZE.bonus : SIZE.block;
     if (n.kind === 'station') y += 40;
     const x = n.kind === 'station' ? cx : cx + A * Math.sin(i * 0.82 + 0.2);
     pos.push({ x, y, size });
@@ -190,7 +239,7 @@ function drawPath(root, stage, nodes, groups, info) {
 
   const nodeHtml = (n, i) => {
     const p = pos[i];
-    const cls = ['node', `k-${n.kind}`, n.state ?? '', n.done ? 'done' : '', n.bonus ? 'bonus' : '', n.exam ? 'exam' : '', i === nextIdx ? 'next' : ''].join(' ');
+    const cls = ['node', `k-${n.kind}`, n.state ?? '', n.done ? 'done' : '', n.bonus === true ? 'bonus' : '', n.exam ? 'exam' : '', i === nextIdx ? 'next' : ''].join(' ');
     let inner;
     if (n.kind === 'start') inner = ICON.flag;
     else if (n.kind === 'station') inner = `<span class="stamp-txt ko">${esc((stage.ko ?? '도장').replace(/\s.*/, '').slice(0, 2))}</span><span class="stamp-sub">${n.done ? 'Stempel' : 'Station'}</span>`;
@@ -205,7 +254,7 @@ function drawPath(root, stage, nodes, groups, info) {
           <circle cx="1.5" cy="2" r="0.7" fill="#c9ad7c"/><circle cx="6" cy="5.5" r="0.55" fill="#fffaf0"/>
           <circle cx="3.5" cy="7.5" r="0.5" fill="#bfa06c"/><circle cx="7.5" cy="1" r="0.45" fill="#d8bf92"/>
         </pattern>
-        ${PAW_DEFS}
+        ${PRINT_DEFS}
       </defs>
       <path class="trail-base" d="${curve(pos)}"/>
       <path class="sand-edge" d="${curve(pos.slice(0, pipIdx + 1))}"/>
@@ -213,7 +262,7 @@ function drawPath(root, stage, nodes, groups, info) {
       <path class="sand-grain" d="${curve(pos.slice(0, pipIdx + 1))}"/>
       <g id="prints"></g>
     </svg>
-    ${labels.map(({ g, y: ly }) => `<div class="day-label ${g.today ? 'now' : ''}" style="top:${ly}px"><span class="dl-txt"><span class="ko">${DAYS_KO[g.dow]}</span>${DAYS[g.dow]} ${g.date.getDate()}.${g.date.getMonth() + 1}.${g.today ? ' · Heute' : ''}${g.bonus ? (g.key < stage.start ? ' · Vorschau' : ' · freiwillig') : ''}</span></div>`).join('')}
+    ${labels.map(({ g, y: ly }) => `<div class="day-label ${g.today ? 'now' : ''}" style="top:${ly}px"><span class="dl-txt"><span class="ko">${DAYS_KO[g.dow]}</span>${DAYS[g.dow]} ${g.date.getDate()}.${g.date.getMonth() + 1}.${g.today ? ' · Heute' : ''}${g.bonus ? (g.key < stage.start ? ' · Vorschau' : g.bonus === 'repeat' ? ' · Wiederholung' : ' · freiwillig') : ''}</span></div>`).join('')}
     ${nodes.map(nodeHtml).join('')}
     ${nextIdx >= 0 ? `<div class="go-chip" style="left:${pos[nextIdx].x}px;top:${pos[nextIdx].y + pos[nextIdx].size / 2 + 8}px">Los</div>` : ''}
     <div class="pip-stage" id="pip"></div>
@@ -225,61 +274,48 @@ function drawPath(root, stage, nodes, groups, info) {
   box.querySelectorAll('.node').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); openPop(box, stage, nodes, pos, Number(b.dataset.i), info); }));
   box.addEventListener('click', () => box.querySelector('#pop').classList.add('hidden'));
 
-  // Pip: from where he stood last time, hop field by field to the newest one
+  // Major stands on the last finished field at once. He hops only when a field was finished since the last drawing of this
+  // visit, one field, and nothing scrolls while he does (29.12.2026, like the Claude app; before, he walked the whole path
+  // from a stored field, the page followed him, and a redraw started a second walk).
   pipEl = box.querySelector('#pip');
+  const el = pipEl;
+  const alive = () => run === drawn && el.isConnected;
   const saved = readPip();
-  const fromIdx = saved && saved.stage === stage.nr && saved.idx <= pipIdx ? saved.idx : pipIdx;
+  const hops = !!lastPos && lastPos.stage === stage.nr && pipIdx > lastPos.idx;
+  const fromIdx = hops ? pipIdx - 1 : pipIdx;
+  lastPos = { stage: stage.nr, idx: pipIdx };
   placePip(pos[fromIdx]);
   // prints Pip has not walked yet stay hidden until he lands on them
   const hidden = [...box.querySelectorAll('.print')].filter((el) => Number(el.dataset.l) > freshFrom(fromIdx));
   hidden.forEach((el) => el.classList.add('hidden-print'));
   const focusIdx = nextIdx >= 0 ? nextIdx : pipIdx;
-  const scrollTo = (i, smooth) => window.scrollTo({ top: Math.max(0, box.getBoundingClientRect().top + scrollY + pos[i].y - innerHeight * 0.5), behavior: smooth ? 'smooth' : 'auto' });
-  // start with Pip and today's next field both in view where possible
-  window.scrollTo({ top: Math.max(0, box.getBoundingClientRect().top + scrollY + (pos[fromIdx].y + pos[focusIdx].y) / 2 - innerHeight * 0.5) });
-  createPip(pipEl).then(async (p) => {
-    if (!pipEl?.isConnected) return p.destroy();
+  // start with Major and today's next field both in view where possible; a redraw keeps the place
+  // (when they are too far apart for one screen: the field he hops to, else today's next field)
+  const both = Math.abs(pos[focusIdx].y - pos[fromIdx].y) < innerHeight - 300;
+  const aimY = both ? (pos[fromIdx].y + pos[focusIdx].y) / 2 : pos[hops ? pipIdx : focusIdx].y;
+  window.scrollTo({ top: keepY ?? Math.max(0, box.getBoundingClientRect().top + scrollY + aimY - innerHeight * 0.5), behavior: 'instant' });
+  createPip(el).then(async (p) => {
+    if (!alive()) return p.destroy();
     pip = p;
-    if (!saved) await p.drop();
-    if (fromIdx < pipIdx) {
-      await wait(350);
-      const sand = box.querySelector('#sand');
-      for (let i = fromIdx + 1; i <= pipIdx; i++) {
-        if (!pipEl?.isConnected) return;
-        await walk(p, sand, freshFrom(i - 1), freshFrom(i), pos[i - 1], pos[i], hidden, box);
-        p.face(0);
-        await wait(420); // short stop on every field
-      }
-      burst(box, pos[pipIdx]);
-      const n = nodes[pipIdx];
-      const hops = pipIdx - fromIdx;
-      toast(n.kind === 'station' ? `Stempel für Etappe ${stage.nr}!` : hops === 1 ? 'Geschafft · ein Feld weiter' : `Geschafft · ${hops} Felder weiter`);
-      await p.cheer();
-      scrollTo(focusIdx, true);
-    }
     writePip({ stage: stage.nr, idx: pipIdx });
-  });
+    if (!saved && pipIdx === 0) await p.drop(); // very first start
+    if (!hops || !alive()) return;
+    await wait(350);
+    await walk(p, el, alive, box.querySelector('#sand'), freshFrom(fromIdx), freshFrom(pipIdx), pos[fromIdx], pos[pipIdx], hidden);
+    if (!alive()) return;
+    p.face(0);
+    burst(box, pos[pipIdx]);
+    toast(nodes[pipIdx].kind === 'station' ? `Stempel für Etappe ${stage.nr}!` : 'Geschafft · ein Feld weiter');
+    await p.cheer();
+  }).catch((e) => console.error(e));
 }
 
-// ---------------- Pip's footprints in the sand ----------------
-// Hamster feet: 4 toes in front, 5 behind (pet-care sources; the same pattern as mice, rats and voles in the
-// BioKIDS / ADF&G track guides). Pip hops, so each print group is a bound: the bigger hind feet land side by side
-// ahead of the two smaller front feet. Symbols point "up" (-y) = direction of travel.
-const PAW_DEFS = `
-  <symbol id="paw-front" viewBox="-6 -6 12 12" overflow="visible">
-    <path d="M-2.6 0.6c0-1.7 1.2-2.6 2.6-2.6s2.6 0.9 2.6 2.6c0 1.6-1.1 3.2-2.6 3.2s-2.6-1.6-2.6-3.2z"/>
-    <ellipse cx="-3.4" cy="-2.2" rx="0.95" ry="1.2" transform="rotate(-30 -3.4 -2.2)"/>
-    <ellipse cx="-1.2" cy="-4" rx="0.9" ry="1.2"/>
-    <ellipse cx="1.2" cy="-4" rx="0.9" ry="1.2"/>
-    <ellipse cx="3.4" cy="-2.2" rx="0.95" ry="1.2" transform="rotate(30 3.4 -2.2)"/>
-  </symbol>
-  <symbol id="paw-hind" viewBox="-6 -8 12 16" overflow="visible">
-    <path d="M-2.4 -0.6c0-1.6 1.1-2.4 2.4-2.4s2.4 0.8 2.4 2.4l-0.5 4.6c-0.2 1.3-1 2.1-1.9 2.1s-1.7-0.8-1.9-2.1z"/>
-    <ellipse cx="-4" cy="-1.6" rx="0.85" ry="1.15" transform="rotate(-45 -4 -1.6)"/>
-    <ellipse cx="-2.3" cy="-4.4" rx="0.85" ry="1.2" transform="rotate(-15 -2.3 -4.4)"/>
-    <ellipse cx="0" cy="-5.3" rx="0.85" ry="1.2"/>
-    <ellipse cx="2.3" cy="-4.4" rx="0.85" ry="1.2" transform="rotate(15 2.3 -4.4)"/>
-    <ellipse cx="4" cy="-1.6" rx="0.85" ry="1.15" transform="rotate(45 4 -1.6)"/>
+// ---------------- Major's prints in the sand ----------------
+// One bun print per hop (symbol from the Major package, 23.12.2026; before: hamster paws). File and function names still say Pip.
+const PRINT_DEFS = `
+  <symbol id="bun-print" viewBox="-10 -10 20 20" overflow="visible">
+    <path fill-rule="evenodd" d="M0.0 7.4L0.8 8.0L1.6 8.0L2.3 7.3L2.7 6.5L3.3 6.0L4.1 6.1L5.2 6.3L6.1 6.2L6.5 5.6L6.5 4.7L6.4 3.8L6.8 3.4L7.7 3.1L8.7 2.7L9.1 2.1L8.8 1.3L8.1 0.6L7.7 0.0L8.1 -0.6L8.8 -1.3L9.1 -2.1L8.7 -2.7L7.7 -3.1L6.8 -3.4L6.4 -3.8L6.5 -4.7L6.5 -5.6L6.1 -6.2L5.2 -6.3L4.1 -6.1L3.3 -6.0L2.7 -6.5L2.3 -7.3L1.6 -8.0L0.8 -8.0L0.0 -7.4L-0.7 -6.7L-1.3 -6.6L-2.2 -7.0L-3.1 -7.4L-4.0 -7.4L-4.5 -6.7L-4.7 -5.8L-5.0 -5.1L-5.6 -4.8L-6.7 -4.8L-7.7 -4.6L-8.1 -4.0L-7.9 -3.2L-7.4 -2.3L-7.5 -1.7L-8.2 -1.2L-9.1 -0.7L-9.5 -0.0L-9.1 0.7L-8.2 1.2L-7.5 1.7L-7.4 2.3L-7.9 3.2L-8.1 4.0L-7.7 4.6L-6.7 4.8L-5.6 4.8L-5.0 5.1L-4.7 5.8L-4.5 6.7L-4.0 7.4L-3.1 7.4L-2.2 7.0L-1.3 6.6L-0.7 6.7L-0.0 7.4ZM-6.6 0a6.6 5.6 0 1 0 13.2 0a6.6 5.6 0 1 0 -13.2 0z"/>
+    <ellipse rx="4.6" ry="3.8"/>
   </symbol>`;
 const STRIDE = 50; // px between two bounds
 
@@ -307,10 +343,9 @@ function stampPrints(box, pos, nodes, pipIdx) {
     if (pos.some((p, i) => i <= pipIdx && Math.abs(lenAt[i] - l) < p.size / 2 + 4)) continue;
     const a = sand.getPointAtLength(l), b = sand.getPointAtLength(Math.min(total, l + 1));
     const deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI + 90;
-    const wob = (Math.sin(l * 0.37) * 6).toFixed(1); // hamsters do not walk in a ruler-straight line
+    const wob = (Math.sin(l * 0.37) * 6).toFixed(1); // not ruler-straight
     html += `<g class="print" data-l="${l.toFixed(0)}" transform="translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) rotate(${(deg + Number(wob)).toFixed(1)})">
-      <use href="#paw-hind" x="-14" y="-19" width="13" height="17"/><use href="#paw-hind" x="1" y="-20.5" width="13" height="17"/>
-      <use href="#paw-front" x="-11" y="3" width="10" height="10"/><use href="#paw-front" x="1.5" y="5.5" width="10" height="10"/></g>`;
+      <use href="#bun-print" x="-11" y="-11" width="22" height="22"/></g>`;
   }
   g.innerHTML = html;
   return (idx) => lenAt[idx] ?? 0;
@@ -325,19 +360,17 @@ const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
  * with a breath between hops. He moves only while airborne, turns towards where he is going, and the prints
  * of each hop appear when he lands. Feet start on the top edge of field a and end on the top edge of field b.
  */
-async function walk(p, sand, l0, l1, a, b, hidden, box) {
+async function walk(p, el, alive, sand, l0, l1, a, b, hidden) {
   const dist = Math.max(1, l1 - l0);
   const steps = Math.max(2, Math.round(dist / STRIDE));
   const HOP = 640;
   for (let k = 0; k < steps; k++) {
-    if (!pipEl?.isConnected) return;
+    if (!alive()) return;
     const from = l0 + (dist * k) / steps, to = l0 + (dist * (k + 1)) / steps;
     const lift0 = k === 0 ? a.size / 2 : 0, lift1 = k === steps - 1 ? b.size / 2 : 0;
     const pa = sand.getPointAtLength(from), pb = sand.getPointAtLength(to);
     const dx = pb.x - pa.x;
     if (Math.abs(dx) > 4) p.face(Math.sign(dx) * Math.min(1, Math.abs(dx) / 30));
-    const r = box.getBoundingClientRect().top + pb.y;
-    if (r < 150 || r > innerHeight - 170) window.scrollBy({ top: r - innerHeight * 0.5, behavior: 'smooth' }); // follow Pip
     const t0 = performance.now();
     const hop = p.hop(HOP, 0.7);
     await new Promise((res) => {
@@ -346,20 +379,21 @@ async function walk(p, sand, l0, l1, a, b, hidden, box) {
         const m = easeInOut(Math.min(1, Math.max(0, (q - 0.2) / 0.62))); // travel during the airborne part
         const pt = sand.getPointAtLength(from + (to - from) * m);
         const lift = lift0 + (lift1 - lift0) * m;
-        pipEl.style.transition = 'none';
-        pipEl.style.transform = `translate(${pt.x - PIP_W / 2}px, ${pt.y - lift - PIP_H + 28}px)`;
-        if (q < 1 && pipEl?.isConnected) requestAnimationFrame(tick);
+        el.style.transition = 'none';
+        el.style.transform = `translate(${pt.x - PIP_W / 2}px, ${pt.y - lift - PIP_H + 28}px)`;
+        if (q < 1 && alive()) requestAnimationFrame(tick);
         else res();
       };
       requestAnimationFrame(tick);
       setTimeout(res, HOP + 120); // hidden tab: no frames
     });
     await hop;
-    pipEl.style.transform = `translate(${pb.x - PIP_W / 2}px, ${pb.y - lift1 - PIP_H + 28}px)`; // land exactly, even without frames
+    if (!alive()) return;
+    el.style.transform = `translate(${pb.x - PIP_W / 2}px, ${pb.y - lift1 - PIP_H + 28}px)`; // land exactly, even without frames
     hidden.filter((el) => Number(el.dataset.l) <= to + 4).forEach((el) => {
       if (el.classList.contains('hidden-print')) { el.classList.remove('hidden-print'); el.classList.add('fresh'); }
     });
-    await wait(150 + Math.random() * 120); // little breath, a bit irregular like a real hamster
+    await wait(150 + Math.random() * 120); // little breath, a bit irregular
   }
 }
 const PIP_W = 100, PIP_H = 125;

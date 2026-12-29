@@ -91,6 +91,268 @@
       "동안": "während, lang"
     }
   },
+  "werkstatt": [
+    {
+      "title": "Am Gepäckschalter",
+      "lines": [
+        {
+          "who": "직원",
+          "ko": "안녕하세요. 무엇을 도와드릴까요?",
+          "de": "Guten Tag. Wie kann ich Ihnen helfen?"
+        },
+        {
+          "who": "아론",
+          "ko": "제 가방이 안 나왔어요. 한 시간이나 기다렸는데 아직 없어요.",
+          "de": "Mein Koffer ist nicht gekommen. Ich habe eine ganze Stunde gewartet, aber er ist noch nicht da."
+        },
+        {
+          "who": "직원",
+          "ko": "어떤 가방이에요? 색깔하고 크기를 말씀해 주세요.",
+          "de": "Was für ein Koffer ist es? Sagen Sie mir bitte Farbe und Größe."
+        },
+        {
+          "who": "아론",
+          "ko": "큰 검은색 가방이에요. 손잡이에 빨간 끈이 있어요.",
+          "de": "Es ist ein großer schwarzer Koffer. Am Griff ist ein rotes Band."
+        },
+        {
+          "who": "직원",
+          "ko": "확인해 볼게요. 아, 가방이 다음 비행기로 온대요.",
+          "de": "Ich sehe nach. Ah, der Koffer kommt mit dem nächsten Flug."
+        },
+        {
+          "who": "아론",
+          "ko": "그럼 언제 받을 수 있어요?",
+          "de": "Wann kann ich ihn dann bekommen?"
+        },
+        {
+          "who": "직원",
+          "ko": "내일 오전에 계신 곳으로 보내 드릴게요.",
+          "de": "Wir schicken ihn morgen Vormittag dorthin, wo Sie wohnen."
+        },
+        {
+          "who": "아론",
+          "ko": "네, 감사합니다. 그런데 공항철도는 아직 있어요?",
+          "de": "Ja, danke. Fährt die Flughafenbahn eigentlich noch?"
+        },
+        {
+          "who": "직원",
+          "ko": "막차가 방금 떠났어요. 공항버스나 택시를 타셔야 해요.",
+          "de": "Die letzte Bahn ist gerade abgefahren. Sie müssen den Flughafenbus oder ein Taxi nehmen."
+        },
+        {
+          "who": "아론",
+          "ko": "둘 중에 뭐가 더 싸요?",
+          "de": "Was von beiden ist billiger?"
+        },
+        {
+          "who": "직원",
+          "ko": "버스가 훨씬 싸요. 교통카드로 타시면 돼요.",
+          "de": "Der Bus ist viel billiger. Sie können mit der Verkehrskarte fahren."
+        },
+        {
+          "who": "아론",
+          "ko": "다행이네요. 교통카드는 벌써 충전했어요.",
+          "de": "Zum Glück. Die Verkehrskarte habe ich schon aufgeladen."
+        }
+      ],
+      "aufgabe": "Dein Koffer ist nicht angekommen. Schreib, wie er aussieht oder wohin man ihn schicken soll."
+    },
+    {
+      "title": "Die richtige SIM-Karte",
+      "lines": [
+        {
+          "who": "직원",
+          "ko": "어서 오세요. 유심 찾으세요?",
+          "de": "Willkommen. Suchen Sie eine SIM-Karte?"
+        },
+        {
+          "who": "아론",
+          "ko": "네, 한 달 동안 쓸 수 있는 유심이 있어요?",
+          "de": "Ja, haben Sie eine SIM-Karte, die man einen Monat lang nutzen kann?"
+        },
+        {
+          "who": "직원",
+          "ko": "이건 열흘짜리인데 요즘 제일 인기가 많아요.",
+          "de": "Diese hier gilt zehn Tage und ist zurzeit am beliebtesten."
+        },
+        {
+          "who": "아론",
+          "ko": "열흘은 너무 짧아요. 저는 한 달 동안 있을 거라서요.",
+          "de": "Zehn Tage sind zu kurz. Ich bleibe nämlich einen Monat."
+        },
+        {
+          "who": "직원",
+          "ko": "그럼 이건 어때요? 한 달 동안 인터넷을 마음껏 쓸 수 있어요.",
+          "de": "Wie wäre dann diese? Damit können Sie einen Monat lang unbegrenzt ins Internet."
+        },
+        {
+          "who": "아론",
+          "ko": "좋네요. 얼마예요?",
+          "de": "Klingt gut. Was kostet sie?"
+        },
+        {
+          "who": "직원",
+          "ko": "육만 원이에요. 여권도 보여 주셔야 해요.",
+          "de": "60.000 Won. Sie müssen mir auch Ihren Pass zeigen."
+        },
+        {
+          "who": "아론",
+          "ko": "여기 있어요. 그리고 돈은 어디에서 환전할 수 있어요?",
+          "de": "Hier, bitte. Und wo kann ich Geld wechseln?"
+        },
+        {
+          "who": "직원",
+          "ko": "안내 데스크 옆에 은행이 있어요. 출구로 나가기 전에 환전하세요.",
+          "de": "Neben dem Informationsschalter ist eine Bank. Wechseln Sie, bevor Sie durch den Ausgang gehen."
+        },
+        {
+          "who": "아론",
+          "ko": "천 원짜리도 받을 수 있을까요? 교통카드를 충전해야 하거든요.",
+          "de": "Kann ich auch Tausend-Won-Scheine bekommen? Ich muss nämlich meine Verkehrskarte aufladen."
+        },
+        {
+          "who": "직원",
+          "ko": "네, 은행에서 말씀하시면 바꿔 줄 거예요.",
+          "de": "Ja, wenn Sie es in der Bank sagen, wechselt man Ihnen das."
+        }
+      ],
+      "aufgabe": "Du bist am SIM-Schalter oder in der Bank. Schreib, was du brauchst und warum."
+    },
+    {
+      "title": "Die Sitznachbarin in der Bahn",
+      "lines": [
+        {
+          "who": "승객",
+          "ko": "기차가 좀 연착되네요. 혹시 어디에서 오셨어요?",
+          "de": "Der Zug hat etwas Verspätung. Darf ich fragen, woher Sie kommen?"
+        },
+        {
+          "who": "아론",
+          "ko": "독일에서 왔어요. 여자친구 가족을 만나러 왔어요.",
+          "de": "Ich komme aus Deutschland. Ich bin hier, um die Familie meiner Freundin zu treffen."
+        },
+        {
+          "who": "승객",
+          "ko": "한국말을 정말 잘하시네요. 어떻게 배우셨어요?",
+          "de": "Sie sprechen wirklich gut Koreanisch. Wie haben Sie es gelernt?"
+        },
+        {
+          "who": "아론",
+          "ko": "수업도 듣고 혼자서도 공부했어요. 그런데 아직 말하기가 어려워요.",
+          "de": "Ich habe Kurse besucht und auch allein gelernt. Aber das Sprechen ist noch schwer."
+        },
+        {
+          "who": "승객",
+          "ko": "아니에요, 발음이 참 좋으세요. 숙소는 어디예요?",
+          "de": "Ach was, Ihre Aussprache ist sehr gut. Wo ist Ihre Unterkunft?"
+        },
+        {
+          "who": "아론",
+          "ko": "여자친구 부모님 댁이요. 홍대입구역에서 내려야 하는데 어느 출구인지 잘 모르겠어요.",
+          "de": "Bei den Eltern meiner Freundin. Ich muss an der Station Hongik Univ. aussteigen, weiß aber nicht genau, welcher Ausgang es ist."
+        },
+        {
+          "who": "승객",
+          "ko": "거기는 출구가 많아요. 버스로 갈아타세요?",
+          "de": "Dort gibt es viele Ausgänge. Steigen Sie in den Bus um?"
+        },
+        {
+          "who": "아론",
+          "ko": "네, 버스 정류장을 찾아야 돼요.",
+          "de": "Ja, ich muss die Bushaltestelle finden."
+        },
+        {
+          "who": "승객",
+          "ko": "그럼 이따가 제가 알려 드릴게요. 저도 거기에서 내려요.",
+          "de": "Dann zeige ich es Ihnen nachher. Ich steige auch dort aus."
+        },
+        {
+          "who": "아론",
+          "ko": "정말요? 감사합니다. 홍대 근처에 사세요?",
+          "de": "Wirklich? Vielen Dank. Wohnen Sie in der Nähe von Hongdae?"
+        },
+        {
+          "who": "승객",
+          "ko": "아니요, 친구를 만나러 가요. 한국에서 즐거운 시간 보내세요.",
+          "de": "Nein, ich treffe eine Freundin. Ich wünsche Ihnen eine schöne Zeit in Korea."
+        }
+      ],
+      "aufgabe": "Deine Sitznachbarin fragt dich aus. Erzähl etwas über dich oder stell ihr eine Frage zurück.",
+      "woerter": [
+        "체류하다",
+        "공항철도",
+        "갈아타다",
+        "숙소",
+        "연착되다",
+        "출구"
+      ]
+    },
+    {
+      "title": "Anruf bei Ji Yeong",
+      "lines": [
+        {
+          "who": "지영",
+          "ko": "아론 씨, 잘 도착했어요? 목소리가 좀 피곤하게 들려요.",
+          "de": "Aron, bist du gut angekommen? Du klingst etwas müde."
+        },
+        {
+          "who": "아론",
+          "ko": "네, 방금 숙소에 왔어요. 비행기가 두 시간이나 연착됐어요.",
+          "de": "Ja, ich bin gerade in der Unterkunft angekommen. Der Flug hatte ganze zwei Stunden Verspätung."
+        },
+        {
+          "who": "지영",
+          "ko": "아이고, 고생했네요. 입국 심사는 괜찮았어요?",
+          "de": "Oje, das war anstrengend. Lief die Einreisekontrolle gut?"
+        },
+        {
+          "who": "아론",
+          "ko": "줄이 길었지만 금방 끝났어요. 얼마나 체류하냐고 물어봤어요.",
+          "de": "Die Schlange war lang, aber es ging schnell. Sie haben gefragt, wie lange ich bleibe."
+        },
+        {
+          "who": "지영",
+          "ko": "한국말로 대답했어요?",
+          "de": "Hast du auf Koreanisch geantwortet?"
+        },
+        {
+          "who": "아론",
+          "ko": "그럼요. 한 달 동안 있을 거라고 했어요.",
+          "de": "Klar. Ich habe gesagt, dass ich einen Monat bleibe."
+        },
+        {
+          "who": "지영",
+          "ko": "대단해요! 서울까지는 어떻게 왔어요?",
+          "de": "Toll! Wie bist du nach Seoul gekommen?"
+        },
+        {
+          "who": "아론",
+          "ko": "공항철도를 타고 왔어요. 안내 데스크 직원이 친절하게 알려 줬어요.",
+          "de": "Mit der Flughafenbahn. Die Mitarbeiterin am Informationsschalter hat es mir freundlich erklärt."
+        },
+        {
+          "who": "지영",
+          "ko": "다행이네요. 오늘은 푹 쉬고 내일 만나요.",
+          "de": "Zum Glück. Ruh dich heute gut aus, wir sehen uns morgen."
+        },
+        {
+          "who": "아론",
+          "ko": "좋아요. 내일 같이 맛있는 거 먹어요.",
+          "de": "Gern. Lass uns morgen zusammen etwas Leckeres essen."
+        }
+      ],
+      "aufgabe": "Du bist gut angekommen. Erzähl Ji Yeong in der Vergangenheit, was unterwegs passiert ist.",
+      "woerter": [
+        "입국 심사",
+        "여권",
+        "수하물",
+        "왕복",
+        "편도",
+        "안내 데스크"
+      ]
+    }
+  ],
   "words": [
     [
       {
@@ -318,6 +580,44 @@
       "sagt, wo er wohnt",
       "fragt nach Gepäck oder Weg zur Bahn",
       "versteht die Antwort und reagiert passend"
+    ],
+    "varianten": [
+      {
+        "titel": "Der Koffer ist nicht da",
+        "ji": "erst Mitarbeiterin am Gepäckschalter im Flughafen Incheon, danach Mitarbeiterin am Infoschalter",
+        "situation": "Arons Koffer ist nicht angekommen. Am Gepäckschalter meldet er das, beschreibt den Koffer und sagt, wohin er geliefert werden soll. Danach ist die letzte Bahn nach Hongdae weg, und er fragt am Infoschalter nach anderen Wegen und Preisen.",
+        "check": [
+          "sagt, dass sein Koffer nicht angekommen ist",
+          "beschreibt den Koffer (zum Beispiel Farbe, Größe, Inhalt)",
+          "sagt, wohin der Koffer geliefert werden soll",
+          "fragt nach einem anderen Weg in die Stadt",
+          "fragt nach dem Preis oder vergleicht zwei Preise"
+        ]
+      },
+      {
+        "titel": "SIM-Karte und Geld",
+        "ji": "erst Verkäuferin am SIM-Karten-Schalter im Flughafen, danach Angestellte am Wechselschalter",
+        "situation": "Aron braucht eine SIM-Karte für seinen Aufenthalt. Die erste, die man ihm anbietet, passt nicht: zu teuer oder zu kurz gültig. Danach wechselt er Euro in Won und braucht auch kleine Scheine, um seine Verkehrskarte aufzuladen.",
+        "check": [
+          "sagt, welche SIM-Karte er braucht und für wie lange",
+          "sagt, warum das erste Angebot nicht passt",
+          "fragt nach einer Alternative oder dem Preis",
+          "sagt, wie viel Geld er wechseln möchte",
+          "bittet um kleine Scheine und sagt, wofür"
+        ]
+      },
+      {
+        "titel": "Gespräch in der Flughafenbahn",
+        "ji": "freundliche Koreanerin, die in der Flughafenbahn neben Aron sitzt und neugierig ist",
+        "situation": "Die Flughafenbahn hat Verspätung, und Arons Sitznachbarin spricht ihn an. Sie will wissen, woher er kommt, warum er in Korea ist und wie er Koreanisch gelernt hat. Er stellt auch ihr Fragen und lässt sich erklären, wo er umsteigen und welchen Ausgang er nehmen muss.",
+        "check": [
+          "erzählt, woher er kommt und warum er in Korea ist",
+          "erzählt, wie oder wie lange er Koreanisch lernt",
+          "stellt der Sitznachbarin mindestens eine eigene Frage",
+          "reagiert auf die Verspätung",
+          "fragt nach dem Umstieg oder dem richtigen Ausgang"
+        ]
+      }
     ]
   },
   "postcard": {
