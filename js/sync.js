@@ -240,7 +240,7 @@ function mergeGram(remote) {
   let changed = false;
   for (const [name, x] of Object.entries(remote ?? {})) {
     if ((S.gram?.[name]?.t ?? 0) >= (x?.t ?? 0)) continue;
-    (S.gram ??= {})[name] = { r: x.r ?? [], t: x.t };
+    (S.gram ??= {})[name] = { r: x.r ?? [], t: x.t, ...(Number.isInteger(x.s) ? { s: x.s } : {}), ...(x.u ? { u: x.u } : {}) };
     changed = true;
   }
   return changed;

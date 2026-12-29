@@ -59,4 +59,9 @@ button, .btn, a { touch-action: manipulation; } /* quick taps in a row are taps,
 .gr-line { display: grid; gap: 2px; }
 .gr-line > span { font-size: 12px; font-weight: 600; color: var(--muted); }
 .gr-why { margin: 0; font-size: 15px; line-height: 1.5; }
+.gr-cues { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+.gr-cues span { padding: 8px 14px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 18px; line-height: 1.3; }
+.gr-cues i { font-style: normal; color: var(--muted); }
+.gr-box { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.gr-box span { padding: 5px 11px; border-radius: 10px; background: var(--honey-soft); font-size: 15px; font-weight: 600; }
 .gram-sol .gram-verdict:not(.ok):not(.off) { color: var(--muted); }
