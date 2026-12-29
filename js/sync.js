@@ -139,6 +139,7 @@ function apply(row) {
     }
     if (row.id === 'seoul-reise') return mergeReise(row.data);
     if (row.id === 'seoul-werkstatt') return mergeWerkstatt(row.data);
+    if (row.id === 'seoul-grammatik') return mergeGram(row.data);
     if (row.id === BLOCKS_ROW) return mergeBlocks(row.data);
     if (row.id.startsWith(TR)) {
       const id = row.id.slice(TR.length);
@@ -207,7 +208,7 @@ export function markNode(id) {
   later(2000);
 }
 
-const metaData = (id) => (id === BLOCKS_ROW ? recentBlocks() : id === 'seoul-werkstatt' ? { sentences: S.sentences ?? [], mistakes: S.mistakes ?? [] } : id === 'seoul-reise' ? S.reise ?? null : id.startsWith(TR) ? S.transcripts?.[id.slice(TR.length)] ?? null : null);
+const metaData = (id) => (id === BLOCKS_ROW ? recentBlocks() : id === 'seoul-werkstatt' ? { sentences: S.sentences ?? [], mistakes: S.mistakes ?? [] } : id === 'seoul-reise' ? S.reise ?? null : id === 'seoul-grammatik' ? S.gram ?? null : id.startsWith(TR) ? S.transcripts?.[id.slice(TR.length)] ?? null : null);
 
 export function markMeta(id) {
   (S.sync.dirtyMeta ??= {})[id] = true;
@@ -234,6 +235,17 @@ function mergeBlocks(r) {
 }
 
 /** Union of sentences and mistakes from other devices (key: day + text / day + kind + wrong + right). */
+/** Grammar round stats from other devices: per pattern the newer entry wins. */
+function mergeGram(remote) {
+  let changed = false;
+  for (const [name, x] of Object.entries(remote ?? {})) {
+    if ((S.gram?.[name]?.t ?? 0) >= (x?.t ?? 0)) continue;
+    (S.gram ??= {})[name] = { r: x.r ?? [], t: x.t };
+    changed = true;
+  }
+  return changed;
+}
+
 function mergeWerkstatt(r) {
   let changed = false;
   const add = (list, items, key) => {

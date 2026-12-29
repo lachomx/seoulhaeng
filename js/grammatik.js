@@ -36,6 +36,9 @@ function grammarCards() {
   const decks = koreanDeckIds();
   return Object.values(S.cards).filter((c) => decks.has(c.deckId) && !c.suspended && !c.activeOf && isGrammar(c) && grammarParts(c));
 }
+/** Patterns he has met already (not new any more), for the grammar round in the Werkstatt. */
+export const learnedGrammar = () => grammarCards().filter((c) => c.state !== 'new');
+export const grammarContent = () => loadContent();
 export function dueGrammar(now = Date.now()) {
   return grammarCards().filter((c) => c.state !== 'new' && c.due <= now).sort((a, b) => a.due - b.due);
 }

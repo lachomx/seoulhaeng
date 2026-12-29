@@ -440,7 +440,7 @@ function openPop(box, stage, nodes, pos, i, info) {
     const k = KIND[n.kind];
     const isToday = n.day === todayKey();
     const title = `<h3><span class="ko">${k.ko}</span> ${n.exam ? 'Etappenprüfung' : k.de}</h3>`;
-    const eyebrow = `<p class="pop-eyebrow">${DAYS_LONG[n.dow]}${isToday ? ' · Heute' : ''} · 10 Min</p>`;
+    const eyebrow = `<p class="pop-eyebrow">${DAYS_LONG[n.dow]}${isToday ? ' · Heute' : ''} · ${n.kind === 'werkstatt' ? 20 : 10} Min</p>`;
     const rest = info.nDue - info.nNew;
     const sub = {
       recall: info.hasDecks ? (info.nDue ? [rest ? `${rest} fällig` : '', info.nNew ? `${info.nNew} neu` : ''].filter(Boolean).join(' · ') : 'Gerade nichts fällig') : 'Erst anmelden, dann kommen deine Karten',

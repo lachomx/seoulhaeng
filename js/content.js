@@ -49,6 +49,7 @@ export const EXERCISES = {
   choice: 'Wortwahl',
   shadow: 'Shadowing',
   talk: 'Selbstgespräch 3/2/1',
+  gramrep: 'Grammatik-Runde',
 };
 
 /**
@@ -58,12 +59,12 @@ export const EXERCISES = {
  */
 export function stepsFor(d = today()) {
   switch (d.getDay()) {
-    case 1: return [['words', 0], ['dialog']];
-    case 2: return [['words', 1], ['cloze'], ['workshop', 1]];
-    case 3: return [['words', 2], ['choice'], ['workshop', 2]];
-    case 4: return [['cloze', 'fehler'], ['talk']];
-    case 5: return [['dialog'], ['shadow']];
-    default: return [['dialog']];
+    case 1: return [['words', 0], ['dialog'], ['gramrep']];
+    case 2: return [['words', 1], ['cloze'], ['workshop', 1], ['gramrep']];
+    case 3: return [['words', 2], ['choice'], ['workshop', 2], ['gramrep']];
+    case 4: return [['cloze', 'fehler'], ['talk'], ['gramrep']];
+    case 5: return [['dialog'], ['shadow'], ['gramrep']];
+    default: return [['dialog'], ['gramrep']];
   }
 }
 

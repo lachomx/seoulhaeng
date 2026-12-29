@@ -10,6 +10,7 @@ import { textUrl, play, stop, playSequence } from './audio.js';
 import { canRecord, startRecording } from './recorder.js';
 import { currentStage, stepsFor, EXERCISES, todayKey, today } from './content.js';
 import { esc, focusTop } from './ui.js';
+import { gramRound } from './gramrunde.js';
 
 const WS_ROW = 'seoul-werkstatt'; // own sentences + mistakes for the Sunday task, synced as one meta row
 
@@ -47,11 +48,11 @@ export function renderWerkstatt(root) {
     ses.i += 1;
     renderWerkstatt(root);
   };
-  const frame = (title, inner) => `
+  const frame = (title, inner, cls = 'ws') => `
     <header class="bar"><a class="back" href="#/" aria-label="Zurück">‹</a>
       <div class="bar-title"><span class="ko">공방</span> ${esc(title)}</div>
       <div class="bar-meta">${ses.i + 1}/${ses.steps.length}</div></header>
-    <main class="ws">${inner}</main>`;
+    <main class="${cls}">${inner}</main>`;
   EX[name](root, ses.stage, arg, done, frame);
 }
 
@@ -68,7 +69,7 @@ function overview(root) {
       <p class="eyebrow">Etappe ${st.nr}${st.preview ? ' · Vorschau, startet ' + new Date(st.start).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' }) : ''}</p>
       <h2><span class="ko">${esc(st.ko)}</span> · ${esc(st.name)}</h2>
       <p class="cando">Ziel der Etappe: ${esc(st.cando)}</p>
-      <div class="panel"><p class="small">Heute in der Werkstatt, etwa 10 Minuten:</p><ol class="steps">${plan}</ol></div>
+      <div class="panel"><p class="small">Heute in der Werkstatt, etwa ${ses.steps.some(([n]) => n === 'gramrep') ? 20 : 10} Minuten:</p><ol class="steps">${plan}</ol></div>
       <button class="btn primary wide" id="go">Los geht's</button>
       <details class="more"><summary>Andere Übung wählen</summary><div class="chips">${all}</div></details>
     </main>`;
@@ -205,6 +206,17 @@ EX.words = (root, st, idx = 0, done, frame) => {
     });
   };
   step();
+};
+
+// ---------- Grammar round: ten tasks on the learned patterns (js/gramrunde.js) ----------
+EX.gramrep = (root, st, arg, done, frame) => {
+  const mine = ses;
+  gramRound(root, {
+    frame: (inner) => frame(EXERCISES.gramrep, inner, 'recall gram'),
+    done,
+    mistake: (wrong, right, context) => noteMistake('grammatik', wrong, right, context),
+    alive: () => ses === mine && location.hash === '#/werkstatt' && !mine.ended,
+  });
 };
 
 // ---------- Cloze over the stage dialogue ----------
